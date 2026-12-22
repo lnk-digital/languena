@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المدير — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="navTitle">Languena — المدير</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات الإدارة">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <!-- Notifications Dropdown -->
+      <div class="notif-wrapper">
+        <button type="button" id="btnNotif" class="utility-icon-btn" aria-label="الإشعارات" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span data-i18n="notifications">الإشعارات</span>
+          <span id="notifBadge" class="notif-badge" style="display: none;">0</span>
+        </button>
+        <div id="notifDropdown" class="notif-dropdown" role="region" aria-label="قائمة الإشعارات">
+          <div class="notif-dropdown-header">
+            <span data-i18n="notifications">الإشعارات</span>
+            <button type="button" id="btnMarkAllNotif" class="btn btn-ghost btn-sm" data-i18n="markAllRead">تحديد كمقروء</button>
+          </div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btnLogout" class="btn btn-ghost btn-sm" data-i18n="logout">
+        تسجيل الخروج
+      </button>
+    </nav>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="sidebar-link active" data-section="overview">
+        <span data-i18n="navOverview">نظرة عامة والتقارير</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="finance">
+        <span data-i18n="navFinance">اللوحة المالية</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="payments">
+        <span data-i18n="navPayments">المدفوعات والكوبونات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="staff">
+        <span data-i18n="navStaff">المعلمون والمشرفون</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="students">
+        <span data-i18n="navStudents">الطلاب والمجموعات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="support">
+        <span data-i18n="navSupport">الدعم والتواصل</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="settings">
+        <span data-i18n="navSettings">إعدادات المنصة</span>
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- Section 1: Overview & Reports (Default View) -->
+      <section id="section-overview" class="dashboard-section">
+        <div class="admin-welcome-banner">
+          <div class="welcome-banner-top">
+            <div class="welcome-user-info">
+              <img id="adminAvatar" class="welcome-avatar" src="../assets/images/ofr-avatar-m-c4250c78.png" alt="صورة المدير" loading="lazy">
+              <div>
+                <h1 id="welcomeGreeting" class="welcome-title"></h1>
+                <p id="welcomeSubtext" class="welcome-sub" data-i18n="welcomeSub">متابعة الأداء المالي والتشغيلي للأكاديمية</p>
+              </div>
+            </div>
+            <span class="welcome-role-badge" data-i18n="adminBadge">الإدارة التنفيذية</span>
+          </div>
+
+          <div class="welcome-kpi-grid">
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiTotalRevenue">إجمالي الإيرادات</div>
+              <div id="kpiRevenue" class="welcome-kpi-val">0</div>
+            </div>
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiNetProfit">صافي الأرباح</div>
+              <div id="kpiNetProfit" class="welcome-kpi-val">0</div>
+            </div>
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiActiveStudents">الطلاب النشطون</div>
+              <div id="kpiActiveStudents" class="welcome-kpi-val">0</div>
+            </div>
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiPendingPayments">طلبات الدفع المعلقة</div>
+              <div id="kpiPendingPayments" class="welcome-kpi-val">0</div>
+            </div>
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiPendingTeachers">طلبات المعلمين المعلقة</div>
+              <div id="kpiPendingTeachers" class="welcome-kpi-val">0</div>
+            </div>
+            <div class="welcome-kpi-box">
+              <div class="welcome-kpi-label" data-i18n="kpiOpenTickets">تذاكر الدعم المفتوحة</div>
+              <div id="kpiOpenTickets" class="welcome-kpi-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily & Weekly Summary Strip -->
+        <div class="summary-strip">
+          <div class="summary-strip-item">
+            <span class="summary-strip-label" data-i18n="stripNewStudents">طلاب جدد (آخر 7 أيام)</span>
+            <span id="stripNewStudentsVal" class="summary-strip-value">0</span>
+          </div>
+          <div class="summary-strip-item">
+            <span class="summary-strip-label" data-i18n="stripInactiveStudents">طلاب منقطعون</span>
+            <span id="stripInactiveVal" class="summary-strip-value">0</span>
+          </div>
+          <div class="summary-strip-item">
+            <span class="summary-strip-label" data-i18n="stripTeacherEdits">تعديلات المعلمين لقوائم الطلاب</span>
+            <span id="stripTeacherEditsVal" class="summary-strip-value">0</span>
+          </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="activityLogHeading">سجل النشاط</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colDateTime">التاريخ والوقت</th>
+                  <th data-i18n="colActor">المستخدم</th>
+                  <th data-i18n="colRole">الدور</th>
+                  <th data-i18n="colActionDesc">الإجراء</th>
+                </tr>
+              </thead>
+              <tbody id="activityLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Finance (Admin Only) -->
+      <section id="section-finance" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="financeHeading">اللوحة المالية</h2>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-label" data-i18n="finTotalRevenue">إجمالي الإيرادات</div>
+            <div id="finRevenueVal" class="stat-card-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label" data-i18n="finTotalExpenses">إجمالي المصروفات</div>
+            <div id="finExpensesVal" class="stat-card-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-label" data-i18n="finNetProfit">صافي الأرباح</div>
+            <div id="finNetProfitVal" class="stat-card-value">0</div>
+          </div>
+        </div>
+
+        <!-- Teacher Payouts -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="payoutsHeading">مستحقات المعلمين</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colTeacher">المعلم</th>
+                  <th data-i18n="colPayoutModel">نموذج الحساب</th>
+                  <th data-i18n="colAutoCalc">المستحق المحسوب</th>
+                  <th data-i18n="colManualOverride">تعديل يدوي</th>
+                  <th data-i18n="colFinalPayout">الصافي المستحق</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="teacherPayoutsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <!-- Operational Expenses -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="expensesHeading">المصروفات التشغيلية</h3>
+            </div>
+            <form id="expenseForm" style="margin-bottom: 18px;">
+              <div class="inline-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="expTitle" data-i18n="expTitleLabel">البيان</label>
+                  <input type="text" id="expTitle" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="expCategory" data-i18n="expCategoryLabel">التصنيف</label>
+                  <select id="expCategory" class="form-select">
+                    <option value="infrastructure" data-i18n="catInfrastructure">بنية تحتية واستضافة</option>
+                    <option value="marketing" data-i18n="catMarketing">تسويق وإعلانات</option>
+                    <option value="operations" data-i18n="catOperations">تشغيل وإدارة</option>
+                    <option value="other" data-i18n="catOther">أخرى</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="expAmount" data-i18n="expAmountLabel">المبلغ (ج.م)</label>
+                  <input type="number" id="expAmount" class="form-input" min="1" step="0.01" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="expDate" data-i18n="expDateLabel">التاريخ</label>
+                  <input type="date" id="expDate" class="form-input" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="addExpenseBtn">إضافة مصروف</button>
+            </form>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="expTitleLabel">البيان</th>
+                    <th data-i18n="expCategoryLabel">التصنيف</th>
+                    <th data-i18n="expAmountLabel">المبلغ</th>
+                    <th data-i18n="expDateLabel">التاريخ</th>
+                    <th data-i18n="colActions">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="expensesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Profit & Pricing Calculator -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="calcHeading">حاسبة الأرباح والتسعير</h3>
+            </div>
+            <div class="inline-form-row">
+              <div class="form-group">
+                <label class="form-label" for="calcPrice" data-i18n="calcPriceLabel">سعر الكورس (ج.م)</label>
+                <input type="number" id="calcPrice" class="form-input" value="750" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calcStudents" data-i18n="calcStudentsLabel">الطلاب المتوقعون</label>
+                <input type="number" id="calcStudents" class="form-input" value="25" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calcTeacherPct" data-i18n="calcTeacherPctLabel">نسبة المعلم (%)</label>
+                <input type="number" id="calcTeacherPct" class="form-input" value="40" min="0" max="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="calcFixedExp" data-i18n="calcFixedExpLabel">المصروفات الثابتة (ج.م)</label>
+                <input type="number" id="calcFixedExp" class="form-input" value="1500" min="0">
+              </div>
+            </div>
+            <div class="calc-result-box">
+              <div>
+                <div class="calc-result-label" data-i18n="calcProjectedLabel">صافي الربح المتوقع</div>
+                <div id="calcBreakdownText" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;"></div>
+              </div>
+              <div id="calcProjectedProfit" class="calc-result-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export & Backup -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="exportBackupHeading">التصدير والنسخ الاحتياطي</h3>
+          </div>
+          <div class="export-actions-grid">
+            <button type="button" id="btnExportStudents" class="btn btn-outline btn-sm" data-i18n="exportStudentsBtn">تصدير الطلاب (CSV)</button>
+            <button type="button" id="btnExportPayments" class="btn btn-outline btn-sm" data-i18n="exportPaymentsBtn">تصدير المدفوعات (CSV)</button>
+            <button type="button" id="btnExportExpenses" class="btn btn-outline btn-sm" data-i18n="exportExpensesBtn">تصدير المصروفات (CSV)</button>
+            <button type="button" id="btnDownloadBackup" class="btn btn-primary btn-sm" data-i18n="downloadBackupBtn">تحميل نسخة احتياطية (JSON)</button>
+            <button type="button" id="btnRestoreBackup" class="btn btn-ghost btn-sm" data-i18n="restoreBackupBtn">استعادة نسخة احتياطية (JSON)</button>
+            <input type="file" id="restoreBackupInput" class="file-input-hidden" accept=".json,application/json">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Payments, Coupons & Grants -->
+      <section id="section-payments" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="paymentsSectionHeading">مراجعة المدفوعات</h2>
+        </div>
+
+        <div class="tabs" id="paymentFilterTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-filter="pending" data-i18n="filterPending">قيد الانتظار</button>
+          <button type="button" class="tab-btn" data-filter="approved" data-i18n="filterApproved">مقبول</button>
+          <button type="button" class="tab-btn" data-filter="rejected" data-i18n="filterRejected">مرفوض</button>
+          <button type="button" class="tab-btn" data-filter="all" data-i18n="filterAll">الكل</button>
+        </div>
+
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colStudent">الطالب</th>
+                  <th data-i18n="colCourse">الكورس</th>
+                  <th data-i18n="colAmount">المبلغ</th>
+                  <th data-i18n="colMethod">طريقة الدفع</th>
+                  <th data-i18n="colSenderRef">المرجع</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-grid-2">
+          <!-- Coupons -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="couponsHeading">كوبونات الخصم</h3>
+            </div>
+            <form id="couponForm" style="margin-bottom: 16px;">
+              <div class="inline-form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cpnCode" data-i18n="cpnCodeLabel">كود الكوبون</label>
+                  <input type="text" id="cpnCode" class="form-input" placeholder="LANGUENA25" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cpnType" data-i18n="cpnTypeLabel">النوع</label>
+                  <select id="cpnType" class="form-select">
+                    <option value="percentage" data-i18n="typePercentage">نسبة مئوية (%)</option>
+                    <option value="fixed" data-i18n="typeFixed">مبلغ ثابت (ج.م)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cpnValue" data-i18n="cpnValueLabel">القيمة</label>
+                  <input type="number" id="cpnValue" class="form-input" min="1" required>
+                </div>
+              </div>
+              <div class="switch-row">
+                <span data-i18n="cpnActiveLabel">تفعيل الكوبون فوراً</span>
+                <label class="switch-control">
+                  <input type="checkbox" id="cpnActive" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="createCouponBtn">إنشاء كوبون</button>
+            </form>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cpnCodeLabel">الكود</th>
+                    <th data-i18n="cpnTypeLabel">النوع</th>
+                    <th data-i18n="cpnValueLabel">القيمة</th>
+                    <th data-i18n="colStatus">الحالة</th>
+                    <th data-i18n="colActions">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="couponsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Free Grant -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="grantHeading">تفعيل منحة مجانية</h3>
+            </div>
+            <form id="grantForm">
+              <div class="form-group">
+                <label class="form-label" for="grantStudentSelect" data-i18n="selectStudentLabel">اختر الطالب</label>
+                <select id="grantStudentSelect" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="grantCourseSelect" data-i18n="selectCourseLabel">اختر الكورس</label>
+                <select id="grantCourseSelect" class="form-select" required></select>
+              </div>
+              <button type="submit" class="btn btn-success btn-block" data-i18n="activateGrantBtn">تفعيل المنحة الآن</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Teachers & Supervisors -->
+      <section id="section-staff" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="staffHeading">المعلمون والمشرفون</h2>
+        </div>
+
+        <!-- Pending Teacher Requests -->
+        <div class="card pending-highlight-card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="pendingTeachersHeading">طلبات المعلمين الجدد</h3>
+          </div>
+          <div id="pendingTeachersContainer"></div>
+        </div>
+
+        <!-- Teachers Management -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="teachersMgmtHeading">إدارة المعلمين</h3>
+            <button type="button" id="btnAddTeacher" class="btn btn-primary btn-sm" data-i18n="addTeacherBtn">إضافة معلم</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colName">الاسم</th>
+                  <th data-i18n="colEmail">البريد الإلكتروني</th>
+                  <th data-i18n="colSpecialty">التخصص</th>
+                  <th data-i18n="colPayoutModel">نموذج الحساب</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="teachersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Supervisors Management -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="supervisorsMgmtHeading">إدارة المشرفين</h3>
+            <button type="button" id="btnAddSupervisor" class="btn btn-primary btn-sm" data-i18n="addSupervisorBtn">إضافة مشرف</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colName">الاسم</th>
+                  <th data-i18n="colEmail">البريد الإلكتروني</th>
+                  <th data-i18n="colPermissions">الصلاحيات</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="supervisorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Students & Groups -->
+      <section id="section-students" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="studentsSectionHeading">الطلاب والمجموعات</h2>
+        </div>
+
+        <div class="admin-grid-2">
+          <!-- Pending Groups Approval -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="pendingGroupsHeading">اعتماد المجموعات الجديدة</h3>
+            </div>
+            <div id="pendingGroupsContainer"></div>
+          </div>
+
+          <!-- Bulk Group Extension -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="bulkExtendHeading">التمديد الجماعي للاشتراكات</h3>
+            </div>
+            <form id="bulkExtendForm">
+              <div class="form-group">
+                <label class="form-label" for="bulkGroupSelect" data-i18n="selectGroupLabel">المجموعة المعتمدة</label>
+                <select id="bulkGroupSelect" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bulkExtendDays" data-i18n="extendDaysLabel">عدد الأيام</label>
+                <input type="number" id="bulkExtendDays" class="form-input" value="30" min="1" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="bulkExtendBtn">تمديد اشتراكات المجموعة</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Courses & Pricing -->
+        <div class="card" style="margin-bottom: 24px;">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="coursesPricingHeading">إدارة الكورسات والأسعار</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colCourse">الكورس</th>
+                  <th data-i18n="colPrice">السعر (ج.م)</th>
+                  <th data-i18n="colBillingType">نظام الدفع</th>
+                  <th data-i18n="colWhatsapp">رابط واتساب</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="coursesPricingBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Students List -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="studentsMgmtHeading">إدارة الطلاب</h3>
+            <div class="action-group">
+              <input type="search" id="studentSearchInput" class="form-input input-compact" style="min-width: 220px;" data-i18n-placeholder="searchStudentPlaceholder" placeholder="بحث بالاسم أو البريد...">
+              <button type="button" id="btnAddStudent" class="btn btn-primary btn-sm" data-i18n="addStudentBtn">إضافة طالب</button>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colName">الاسم</th>
+                  <th data-i18n="colEmail">البريد الإلكتروني</th>
+                  <th data-i18n="colLevel">المستوى</th>
+                  <th data-i18n="colDevice">الجهاز المرتبط</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Support & Internal Messages -->
+      <section id="section-support" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="supportHeading">الدعم والتواصل الداخلي</h2>
+        </div>
+
+        <div class="admin-grid-2">
+          <!-- Support Tickets -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="ticketsHeading">تذاكر الدعم الفني</h3>
+            </div>
+            <div id="ticketsContainer"></div>
+          </div>
+
+          <!-- Internal Messaging -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="internalMsgHeading">الرسائل الداخلية</h3>
+            </div>
+            <div id="internalMsgThread" class="msg-thread"></div>
+            <form id="internalMsgForm">
+              <div class="form-group">
+                <label class="form-label" for="msgRecipientSelect" data-i18n="recipientLabel">إرسال إلى</label>
+                <select id="msgRecipientSelect" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="msgTextInput" data-i18n="messageLabel">نص الرسالة</label>
+                <textarea id="msgTextInput" class="form-input" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="sendMsgBtn">إرسال الرسالة</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Platform Settings -->
+      <section id="section-settings" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="settingsHeading">إعدادات المنصة</h2>
+        </div>
+
+        <div class="card" style="max-width: 680px;">
+          <form id="settingsForm">
+            <div class="form-group">
+              <label class="form-label" for="setAcademyName" data-i18n="setAcademyNameLabel">اسم الأكاديمية</label>
+              <input type="text" id="setAcademyName" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setVodafoneCash" data-i18n="setVodafoneLabel">رقم فودافون كاش</label>
+              <input type="text" id="setVodafoneCash" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setInstaPay" data-i18n="setInstaPayLabel">حساب إنستا باي</label>
+              <input type="text" id="setInstaPay" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="setInactivityDays" data-i18n="setInactivityLabel">حد تنبيه الخمول بالأيام</label>
+              <input type="number" id="setInactivityDays" class="form-input" min="1" required>
+            </div>
+
+            <div class="switch-row">
+              <div>
+                <div style="font-weight: 600;" data-i18n="setMaintenanceLabel">وضع الصيانة</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted);" data-i18n="setMaintenanceHint">إيقاف وصول الطلاب مؤقتاً أثناء التحديثات</div>
+              </div>
+              <label class="switch-control">
+                <input type="checkbox" id="setMaintenanceMode">
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="saveSettingsBtn">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Receipt Preview -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="receiptModalTitle" class="card-title" data-i18n="receiptModalTitle">تفاصيل إيصال الدفع</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="receiptModal" aria-label="إغلاق">×</button>
+      </div>
+      <div id="receiptModalBody" class="receipt-detail-list"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm modal-close" data-modal="receiptModal" data-i18n="closeBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reject Payment -->
+  <div id="rejectPaymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="rejectModalTitle" class="card-title" data-i18n="rejectModalTitle">رفض طلب الدفع</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="rejectPaymentModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="rejectPaymentForm">
+        <input type="hidden" id="rejectPaymentId">
+        <div class="form-group">
+          <label class="form-label" for="rejectReasonInput" data-i18n="rejectReasonLabel">سبب الرفض</label>
+          <textarea id="rejectReasonInput" class="form-input" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="rejectPaymentModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-danger btn-sm" data-i18n="confirmRejectBtn">تأكيد الرفض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Teacher -->
+  <div id="teacherModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="teacherModalTitle" class="card-title" data-i18n="teacherModalTitle">بيانات المعلم</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="teacherModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="teacherForm">
+        <input type="hidden" id="teacherEditId">
+        <div class="form-group">
+          <label class="form-label" for="tchName" data-i18n="colName">الاسم</label>
+          <input type="text" id="tchName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tchEmail" data-i18n="colEmail">البريد الإلكتروني</label>
+          <input type="email" id="tchEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tchPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="text" id="tchPassword" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tchPhone" data-i18n="phoneLabel">رقم الهاتف</label>
+          <input type="text" id="tchPhone" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tchSpecialty" data-i18n="colSpecialty">التخصص</label>
+          <input type="text" id="tchSpecialty" class="form-input">
+        </div>
+        <div class="inline-form-row">
+          <div class="form-group">
+            <label class="form-label" for="tchPayoutType" data-i18n="colPayoutModel">نموذج الحساب</label>
+            <select id="tchPayoutType" class="form-select">
+              <option value="percentage" data-i18n="payoutPct">نسبة من الإيراد (%)</option>
+              <option value="per_student" data-i18n="payoutPerStudent">لكل طالب (ج.م)</option>
+              <option value="per_lecture" data-i18n="payoutPerLecture">لكل محاضرة (ج.م)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tchPayoutValue" data-i18n="payoutValueLabel">القيمة</label>
+            <input type="number" id="tchPayoutValue" class="form-input" min="0" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tchStatus" data-i18n="colStatus">الحالة</label>
+          <select id="tchStatus" class="form-select">
+            <option value="approved" data-i18n="statusApproved">معتمد</option>
+            <option value="pending" data-i18n="statusPending">قيد الانتظار</option>
+            <option value="rejected" data-i18n="statusRejected">مرفوض</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="teacherModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Supervisor -->
+  <div id="supervisorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="supervisorModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="supervisorModalTitle" class="card-title" data-i18n="supervisorModalTitle">بيانات المشرف</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="supervisorModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="supervisorForm">
+        <input type="hidden" id="supervisorEditId">
+        <div class="form-group">
+          <label class="form-label" for="supName" data-i18n="colName">الاسم</label>
+          <input type="text" id="supName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="supEmail" data-i18n="colEmail">البريد الإلكتروني</label>
+          <input type="email" id="supEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="supPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="text" id="supPassword" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="colPermissions">الصلاحيات</label>
+          <div class="perm-checkbox-grid">
+            <label class="perm-check-label">
+              <input type="checkbox" id="permPayments" checked>
+              <span data-i18n="permPayments">المدفوعات</span>
+            </label>
+            <label class="perm-check-label">
+              <input type="checkbox" id="permStudents" checked>
+              <span data-i18n="permStudents">الطلاب</span>
+            </label>
+            <label class="perm-check-label">
+              <input type="checkbox" id="permGroups" checked>
+              <span data-i18n="permGroups">المجموعات</span>
+            </label>
+            <label class="perm-check-label">
+              <input type="checkbox" id="permTickets" checked>
+              <span data-i18n="permTickets">تذاكر الدعم</span>
+            </label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="supervisorModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Student -->
+  <div id="studentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="studentModalTitle" class="card-title" data-i18n="studentModalTitle">بيانات الطالب</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="studentModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="studentEditId">
+        <div class="form-group">
+          <label class="form-label" for="stuName" data-i18n="colName">الاسم</label>
+          <input type="text" id="stuName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stuEmail" data-i18n="colEmail">البريد الإلكتروني</label>
+          <input type="email" id="stuEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stuPassword" data-i18n="passwordLabel">كلمة المرور</label>
+          <input type="text" id="stuPassword" class="form-input" required>
+        </div>
+        <div class="inline-form-row">
+          <div class="form-group">
+            <label class="form-label" for="stuPhone" data-i18n="phoneLabel">رقم الهاتف</label>
+            <input type="text" id="stuPhone" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stuLevel" data-i18n="colLevel">المستوى</label>
+            <select id="stuLevel" class="form-select">
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="stuStatus" data-i18n="colStatus">الحالة</label>
+          <select id="stuStatus" class="form-select">
+            <option value="active" data-i18n="statusActive">نشط</option>
+            <option value="suspended" data-i18n="statusSuspended">موقوف</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="studentModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Reply Ticket -->
+  <div id="ticketReplyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ticketReplyTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ticketReplyTitle" class="card-title" data-i18n="ticketReplyModalTitle">الرد على التذكرة</h3>
+        <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="ticketReplyModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="ticketReplyForm">
+        <input type="hidden" id="ticketReplyId">
+        <p id="ticketReplySubject" style="font-weight: 600; margin-bottom: 10px;"></p>
+        <div class="form-group">
+          <label class="form-label" for="ticketReplyText" data-i18n="replyLabel">نص الرد</label>
+          <textarea id="ticketReplyText" class="form-input" required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm modal-close" data-modal="ticketReplyModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="sendReplyCloseBtn">إرسال وإغلاق التذكرة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

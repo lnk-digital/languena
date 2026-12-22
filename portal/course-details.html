@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الكورس — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <style>
+    .course-details-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .utility-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .utility-icon-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--periwinkle);
+    }
+
+    .back-link-row {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Course Header Summary Card */
+    .course-summary-card {
+      display: flex;
+      gap: 24px;
+      padding: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+
+    .course-summary-thumb {
+      width: 300px;
+      height: 190px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .course-summary-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .course-summary-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .course-level-badge {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .course-summary-title {
+      font-size: 1.45rem;
+      margin-top: 4px;
+      margin-bottom: 6px;
+    }
+
+    .course-summary-desc {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .course-meta-item strong {
+      color: var(--text-main);
+    }
+
+    .course-summary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    .course-price-tag {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .course-price-tag {
+      color: var(--accent);
+    }
+
+    .course-price-billing {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .enrollment-progress-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .enrollment-progress-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .enrollment-progress-label strong {
+      color: var(--text-main);
+    }
+
+    /* Lectures List */
+    .lectures-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .lectures-section-title {
+      font-size: 1.1875rem;
+    }
+
+    .lectures-count-pill {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .lectures-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lecture-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .lecture-row:hover {
+      border-color: rgba(88, 99, 184, 0.35);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lecture-row-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lecture-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="dark"] .lecture-num {
+      color: var(--accent);
+    }
+
+    .lecture-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lecture-title-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lecture-title {
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--text-main);
+    }
+
+    .lecture-duration {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .lecture-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Locked Lecture Button — Muted/Faded Gray ONLY (No lock icon) */
+    .btn-locked {
+      background-color: #E5E7EB;
+      color: #9CA3AF;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .btn-locked:hover:not(:disabled) {
+      background-color: #E5E7EB;
+      color: #9CA3AF;
+      filter: none;
+      transform: none;
+    }
+
+    [data-theme="dark"] .btn-locked {
+      background-color: #2A2240;
+      color: #9CA3AF;
+      border-color: transparent;
+    }
+
+    [data-theme="dark"] .btn-locked:hover:not(:disabled) {
+      background-color: #2A2240;
+      color: #9CA3AF;
+    }
+
+    /* Lecture Modal */
+    .lecture-modal-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .lecture-player-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .playback-status-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--periwinkle);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .playback-status-box.visible {
+      display: block;
+    }
+
+    .playback-status-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    [data-theme="dark"] .playback-status-title {
+      color: var(--accent);
+    }
+
+    .notes-section {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .notes-login-hint {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 760px) {
+      .course-summary-card {
+        flex-direction: column;
+      }
+
+      .course-summary-thumb {
+        width: 100%;
+        height: 200px;
+      }
+
+      .lecture-row {
+        flex-wrap: wrap;
+      }
+
+      .lecture-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="navTitle">Languena — الكورس</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات التنقل">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <a href="courses.html" class="btn btn-ghost btn-sm" data-i18n="navCourses">الكورسات</a>
+      <a href="../index.html" class="btn btn-ghost btn-sm" data-i18n="navHome">الرئيسية</a>
+      <a href="student-login.html" id="navAuthBtn" class="btn btn-primary btn-sm" data-i18n="navStudentLogin">دخول الطلاب</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="course-details-container">
+    <div class="back-link-row">
+      <a href="courses.html" class="btn btn-ghost btn-sm" data-i18n="backToCourses">رجوع للكورسات</a>
+    </div>
+
+    <!-- Course Header Summary Card -->
+    <section id="courseSummarySection" aria-label="ملخص الكورس"></section>
+
+    <!-- Lectures List -->
+    <section aria-label="قائمة المحاضرات">
+      <div class="lectures-section-header">
+        <h2 class="lectures-section-title" data-i18n="lecturesSectionTitle">محتوى الكورس والمحاضرات</h2>
+        <span id="lecturesCountLabel" class="lectures-count-pill"></span>
+      </div>
+      <div id="lecturesList" class="lectures-list"></div>
+    </section>
+  </main>
+
+  <!-- Lecture Details Modal -->
+  <div id="lectureModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lectureModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="lectureModalTitle" class="card-title"></h3>
+        <button type="button" id="btnCloseLectureModal" class="btn btn-ghost btn-sm" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="lecture-modal-meta">
+        <span id="lectureModalNumber" class="badge badge-primary"></span>
+        <span id="lectureModalDuration"></span>
+        <span id="lectureModalFreeBadge" class="badge badge-success" style="display:none;"></span>
+      </div>
+
+      <div class="lecture-player-actions">
+        <button type="button" id="btnPlayLecture" class="btn btn-primary" data-i18n="playLectureBtn">تشغيل المحاضرة</button>
+        <button type="button" id="btnDownloadPdf" class="btn btn-outline" style="display:none;" data-i18n="downloadPdfBtn">تحميل ملف PDF</button>
+      </div>
+
+      <div id="playbackStatusBox" class="playback-status-box" aria-live="polite">
+        <div class="playback-status-title" id="playbackStatusTitle"></div>
+        <div id="playbackStatusDesc"></div>
+      </div>
+
+      <div class="notes-section">
+        <div id="notesFormWrap">
+          <div class="form-group">
+            <label for="lectureNoteInput" class="form-label" data-i18n="notesLabel">ملاحظاتك الشخصية على المحاضرة</label>
+            <textarea id="lectureNoteInput" class="form-input" data-i18n-placeholder="notesPlaceholder" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+          </div>
+          <button type="button" id="btnSaveNote" class="btn btn-outline btn-sm" data-i18n="saveNoteBtn">حفظ الملاحظة</button>
+        </div>
+
+        <div id="notesLoginHint" class="notes-login-hint" style="display:none;">
+          <span data-i18n="notesLoginPrompt">سجّل الدخول بحساب الطالب لحفظ ملاحظاتك الشخصية.</span>
+          <a href="student-login.html" class="btn btn-primary btn-sm" data-i18n="navStudentLogin">دخول الطلاب</a>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btnFooterCloseModal" class="btn btn-ghost btn-sm" data-i18n="closeBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/course-details.js"></script>
+</body>
+</html>

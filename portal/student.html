@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الطالب — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/student.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="navTitle">Languena — الطالب</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات الطالب">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <!-- Notifications Dropdown -->
+      <div class="notif-wrapper">
+        <button type="button" id="btnNotif" class="utility-icon-btn" aria-label="الإشعارات" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span data-i18n="notifications">الإشعارات</span>
+          <span id="notifBadge" class="notif-badge" style="display: none;">0</span>
+        </button>
+        <div id="notifDropdown" class="notif-dropdown" role="region" aria-label="قائمة الإشعارات">
+          <div class="notif-dropdown-header">
+            <span data-i18n="notifications">الإشعارات</span>
+          </div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+
+      <!-- Download App (Shown only if active enrollment exists) -->
+      <button type="button" id="btnDownloadApp" class="btn btn-outline btn-sm" style="display: none;" data-i18n="downloadApp">
+        تحميل التطبيق
+      </button>
+
+      <button type="button" id="btnLogout" class="btn btn-ghost btn-sm" data-i18n="logout">
+        تسجيل الخروج
+      </button>
+    </nav>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="sidebar-link active" data-section="courses">
+        <span data-i18n="navCourses">كورساتي</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="exams">
+        <span data-i18n="navExams">الامتحانات والشهادات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="submissions">
+        <span data-i18n="navSubmissions">المهام والتسجيلات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="payments">
+        <span data-i18n="navPayments">المدفوعات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="support">
+        <span data-i18n="navSupport">الدعم الفني</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="profile">
+        <span data-i18n="navProfile">حسابي</span>
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- 3-Day Renewal Alert Banner -->
+      <div id="renewalAlertContainer"></div>
+
+      <!-- Section 1: My Courses (Default) -->
+      <section id="section-courses" class="dashboard-section">
+        <div class="student-welcome-banner">
+          <div class="welcome-banner-top">
+            <div class="welcome-user-info">
+              <img id="welcomeAvatar" class="welcome-avatar" src="../assets/images/ofr-avatar-b-a7844a10.png" alt="صورة الطالب" loading="lazy">
+              <div>
+                <h1 id="welcomeGreeting" class="welcome-title"></h1>
+                <p class="welcome-sub" data-i18n="welcomeSub">تابع محاضراتك ومهامك الدراسية من هنا.</p>
+              </div>
+            </div>
+            <span id="welcomeLevelBadge" class="welcome-level-badge">B1</span>
+          </div>
+
+          <div class="welcome-stats-row">
+            <div class="welcome-stat-box">
+              <div class="welcome-stat-label" data-i18n="statActiveCourses">الكورسات النشطة</div>
+              <div id="statActiveCount" class="welcome-stat-val">0</div>
+            </div>
+            <div class="welcome-stat-box">
+              <div class="welcome-stat-label" data-i18n="statAvgProgress">نسبة الإنجاز</div>
+              <div id="statAvgProgress" class="welcome-stat-val">0%</div>
+            </div>
+            <div class="welcome-stat-box">
+              <div class="welcome-stat-label" data-i18n="statCertificates">الشهادات</div>
+              <div id="statCertCount" class="welcome-stat-val">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="myCoursesHeading">الكورسات المسجل بها</h2>
+          <div class="section-actions">
+            <a href="placement-test.html" class="btn btn-outline btn-sm" data-i18n="placementTestBtn">اختبار تحديد المستوى</a>
+            <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="browseCoursesBtn">تصفح الكورسات</a>
+          </div>
+        </div>
+
+        <div id="enrolledCoursesGrid" class="courses-grid"></div>
+      </section>
+
+      <!-- Section 2: Exams & Certificates -->
+      <section id="section-exams" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="examsHeading">الامتحانات المتاحة</h2>
+        </div>
+        <div id="examsListContainer" class="courses-grid" style="margin-bottom: 28px;"></div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="certsHeading">الشهادات المعتمدة</h2>
+        </div>
+        <div id="certificatesListContainer" class="courses-grid"></div>
+      </section>
+
+      <!-- Section 3: Tasks & Voice Submissions -->
+      <section id="section-submissions" class="dashboard-section" style="display: none;">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="submitTaskTitle">إرسال مهمة أو تسجيل صوتي</h2>
+            </div>
+            <form id="submissionForm">
+              <div class="form-group">
+                <label class="form-label" for="subCourseId" data-i18n="labelCourse">الكورس</label>
+                <select id="subCourseId" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subType" data-i18n="labelTaskType">نوع المهمة</label>
+                <select id="subType" class="form-select">
+                  <option value="speaking" data-i18n="typeSpeaking">تسجيل صوتي (تحدث)</option>
+                  <option value="assignment" data-i18n="typeAssignment">واجب عملي / كتابي</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subTitle" data-i18n="labelTaskTitle">عنوان المهمة</label>
+                <input type="text" id="subTitle" class="form-input" required placeholder="مثال: تسجيل التحدث عن الروتين اليومي">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subFile" data-i18n="labelAttachment">ملف صوتي أو مرفق (اختياري)</label>
+                <input type="file" id="subFile" class="form-input" accept="audio/*,.pdf,.doc,.docx">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subNote" data-i18n="labelNote">ملاحظات للمدرس</label>
+                <textarea id="subNote" class="form-input" placeholder="أضف رابط التسجيل أو نص الإجابة..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="submitTaskBtn">إرسال للتقييم</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="pastSubmissionsTitle">سجل التسليمات</h2>
+            </div>
+            <div id="submissionsListContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Subscriptions & Payments -->
+      <section id="section-payments" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="paymentsHeading">الاشتراكات والمدفوعات</h2>
+          <a href="courses.html" class="btn btn-primary btn-sm" data-i18n="newSubscriptionBtn">اشتراك جديد</a>
+        </div>
+        <div class="card">
+          <div id="paymentsTableContainer" class="table-responsive"></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Support Tickets -->
+      <section id="section-support" class="dashboard-section" style="display: none;">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="newTicketTitle">فتح تذكرة دعم فني</h2>
+            </div>
+            <form id="ticketForm">
+              <div class="form-group">
+                <label class="form-label" for="ticketSubject" data-i18n="labelSubject">الموضوع</label>
+                <input type="text" id="ticketSubject" class="form-input" required placeholder="مثال: استفسار عن تفعيل الاشتراك">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ticketMessage" data-i18n="labelMessage">تفاصيل الطلب</label>
+                <textarea id="ticketMessage" class="form-input" required placeholder="اكتب تفاصيل المشكلة أو الاستفسار..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="sendTicketBtn">إرسال التذكرة</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title" data-i18n="myTicketsTitle">تذاكري السابقة</h2>
+            </div>
+            <div id="ticketsListContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Profile -->
+      <section id="section-profile" class="dashboard-section" style="display: none;">
+        <div class="card" style="max-width: 640px;">
+          <div class="profile-header-box">
+            <img id="profileAvatar" class="profile-avatar-lg" src="../assets/images/ofr-avatar-b-a7844a10.png" alt="صورة الطالب" loading="lazy">
+            <div>
+              <h2 id="profileName" style="font-size: 1.2rem;"></h2>
+              <div id="profileEmail" style="color: var(--text-muted); font-size: 0.9rem;"></div>
+              <div style="margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span id="profileLevelBadge" class="badge badge-primary"></span>
+                <span id="profileDeviceBadge" class="badge badge-info"></span>
+              </div>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label" for="profilePhone" data-i18n="labelPhone">رقم الهاتف</label>
+              <input type="tel" id="profilePhone" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profileWhatsapp" data-i18n="labelWhatsapp">رقم الواتساب</label>
+              <input type="tel" id="profileWhatsapp" class="form-input" required>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
+              <button type="submit" class="btn btn-primary" data-i18n="saveProfileBtn">حفظ التغييرات</button>
+              <button type="button" id="btnProfileLogout" class="btn btn-danger" data-i18n="logout">تسجيل الخروج</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Download Android App -->
+  <div id="appModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="appModalTitle" data-i18n="appModalTitle">تطبيق Languena للأندرويد</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="appModalBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="appModalBody">
+        <p style="margin-bottom: 12px;" data-i18n="appModalIntro">لتثبيت التطبيق على هاتفك الأندرويد ومتابعة المحاضرات بسهولة:</p>
+        <ol style="padding-inline-start: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem;">
+          <li data-i18n="appStep1">حمّل ملف التثبيت (Languena-Student.apk) من رابط الأكاديمية الرسمي.</li>
+          <li data-i18n="appStep2">افتح الملف من مدير الملفات واسمح بالتثبيت من هذا المصدر عند الطلب.</li>
+          <li data-i18n="appStep3">سجّل الدخول ببريدك الإلكتروني وكلمة المرور لربط جهازك.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="appModalBackdrop" data-i18n="closeBtn">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Interactive MCQ Exam -->
+  <div id="examModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="examModalTitle">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="card-title" id="examModalTitle"></h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="examModalBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="examForm">
+        <div id="examQuestionsContainer"></div>
+        <div id="examResultBox" style="display: none; margin-top: 14px;"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="examModalBackdrop" data-i18n="closeBtn">إغلاق</button>
+          <button type="submit" id="btnSubmitExam" class="btn btn-primary" data-i18n="submitExamBtn">تسليم الإجابات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Printable Certificate -->
+  <div id="certModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 class="card-title" id="certModalTitle" data-i18n="certModalTitle">شهادة إتمام الكورس</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="certModalBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="certPreviewContainer"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="certModalBackdrop" data-i18n="closeBtn">إغلاق</button>
+        <button type="button" id="btnPrintCert" class="btn btn-primary" data-i18n="printCertBtn">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Re-upload Receipt for Rejected Payment -->
+  <div id="reuploadModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reuploadModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="reuploadModalTitle" data-i18n="reuploadTitle">إعادة رفع إيصال الدفع</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="reuploadModalBackdrop" aria-label="إغلاق">✕</button>
+      </div>
+      <form id="reuploadForm">
+        <input type="hidden" id="reuploadPaymentId">
+        <div class="form-group">
+          <label class="form-label" for="reuploadRef" data-i18n="labelNewRef">رقم العملية / المرجع الجديد</label>
+          <input type="text" id="reuploadRef" class="form-input" required placeholder="مثال: VC-552019">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reuploadFile" data-i18n="labelNewReceipt">صورة الإيصال</label>
+          <input type="file" id="reuploadFile" class="form-input" accept="image/*,.pdf">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="reuploadModalBackdrop" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="confirmReuploadBtn">إرسال للمراجعة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

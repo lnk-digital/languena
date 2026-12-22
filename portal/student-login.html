@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الطالب — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="brandTitle">أكاديمية Languena للغات</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات الصفحة">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <a href="../index.html" class="btn btn-outline btn-sm" data-i18n="backHome">العودة للرئيسية</a>
+    </nav>
+  </header>
+
+  <!-- Main Split-Screen Auth Container -->
+  <main class="auth-page">
+    <div class="auth-shell">
+
+      <!-- Form Panel (Start / Right in RTL) -->
+      <section class="auth-form-panel" aria-label="نموذج دخول وتسجيل الطالب">
+        <div>
+          <div class="auth-header">
+            <h1 class="auth-title" id="authHeading" data-i18n="portalHeading">بوابة الطالب التعليمية</h1>
+            <p class="auth-subtitle" id="authSubheading" data-i18n="portalSubheading">
+              سجّل دخولك لمتابعة كورساتك، اختباراتك، وشهاداتك المعتمدة.
+            </p>
+          </div>
+
+          <!-- Login / Register Tabs -->
+          <div class="auth-tabs" id="authTabs" role="tablist">
+            <button
+              type="button"
+              class="auth-tab-btn active"
+              id="tabLogin"
+              role="tab"
+              aria-selected="true"
+              data-view="login"
+              data-i18n="tabLogin">
+              تسجيل الدخول
+            </button>
+            <button
+              type="button"
+              class="auth-tab-btn"
+              id="tabRegister"
+              role="tab"
+              aria-selected="false"
+              data-view="register"
+              data-i18n="tabRegister">
+              حساب جديد
+            </button>
+          </div>
+
+          <!-- Inline Alert Box -->
+          <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+          <!-- View 1: Student Login -->
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail" class="form-label" data-i18n="emailLabel">البريد الإلكتروني</label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-input"
+                required
+                autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label" data-i18n="passwordLabel">كلمة المرور</label>
+              <div class="input-password-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-input"
+                  required
+                  autocomplete="current-password">
+                <button
+                  type="button"
+                  class="password-toggle-btn"
+                  data-toggle-password="loginPassword"
+                  aria-label="إظهار أو إخفاء كلمة المرور">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-actions-inline">
+              <button type="button" id="btnGoForgot" class="link-btn" data-i18n="forgotLink">
+                نسيت كلمة المرور؟
+              </button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="loginBtn">
+              تسجيل الدخول
+            </button>
+          </form>
+
+          <!-- View 2: Student Registration -->
+          <form id="registerForm" class="is-hidden" novalidate>
+            <div class="form-group">
+              <label for="regName" class="form-label" data-i18n="fullNameLabel">الاسم الكامل</label>
+              <input
+                type="text"
+                id="regName"
+                class="form-input"
+                required
+                autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail" class="form-label" data-i18n="emailLabel">البريد الإلكتروني</label>
+              <input
+                type="email"
+                id="regEmail"
+                class="form-input"
+                required
+                autocomplete="email">
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="regPhone" class="form-label" data-i18n="phoneLabel">رقم الموبايل</label>
+                <input
+                  type="tel"
+                  id="regPhone"
+                  class="form-input"
+                  required
+                  autocomplete="tel">
+              </div>
+
+              <div class="form-group">
+                <label for="regWhatsapp" class="form-label" data-i18n="whatsappLabel">رقم الواتساب</label>
+                <input
+                  type="tel"
+                  id="regWhatsapp"
+                  class="form-input"
+                  required
+                  autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="regPassword" class="form-label" data-i18n="passwordLabel">كلمة المرور</label>
+                <div class="input-password-wrap">
+                  <input
+                    type="password"
+                    id="regPassword"
+                    class="form-input"
+                    required
+                    minlength="6"
+                    autocomplete="new-password">
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    data-toggle-password="regPassword"
+                    aria-label="إظهار أو إخفاء كلمة المرور">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="regConfirmPassword" class="form-label" data-i18n="confirmPasswordLabel">تأكيد كلمة المرور</label>
+                <div class="input-password-wrap">
+                  <input
+                    type="password"
+                    id="regConfirmPassword"
+                    class="form-input"
+                    required
+                    minlength="6"
+                    autocomplete="new-password">
+                  <button
+                    type="button"
+                    class="password-toggle-btn"
+                    data-toggle-password="regConfirmPassword"
+                    aria-label="إظهار أو إخفاء تأكيد كلمة المرور">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="registerBtn">
+              إنشاء حساب الطالب
+            </button>
+          </form>
+
+          <!-- View 3: Forgot Password -->
+          <div id="forgotView" class="is-hidden">
+            <form id="forgotForm" novalidate>
+              <div class="form-group">
+                <label for="forgotEmail" class="form-label" data-i18n="emailLabel">البريد الإلكتروني</label>
+                <input
+                  type="email"
+                  id="forgotEmail"
+                  class="form-input"
+                  required
+                  autocomplete="email">
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="forgotSubmitBtn">
+                إرسال رابط الاستعادة
+              </button>
+            </form>
+
+            <div id="forgotSuccessBox" class="forgot-success-box is-hidden">
+              <div class="forgot-success-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <p data-i18n="forgotSuccessMsg">تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني</p>
+            </div>
+
+            <div style="margin-top: 16px; text-align: center;">
+              <button type="button" id="btnBackToLogin" class="btn btn-ghost btn-sm" data-i18n="backToLoginBtn">
+                العودة إلى تسجيل الدخول
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Explore Bottom Strip -->
+        <div class="auth-explore-strip">
+          <a href="courses.html" class="explore-link" data-i18n="exploreCourses">
+            تصفح الكورسات
+          </a>
+          <a href="placement-test.html" class="explore-link" data-i18n="explorePlacement">
+            اختبار تحديد المستوى
+          </a>
+        </div>
+      </section>
+
+      <!-- Visual Brand Panel (End / Left in RTL) -->
+      <aside class="auth-brand-panel" aria-label="مميزات أكاديمية Languena">
+        <div class="brand-hero-frame">
+          <img
+            src="../assets/images/svc-adults-hero-600x420-f80291df.webp"
+            alt="طالب يتعلم اللغة الإنجليزية عبر منصة Languena">
+        </div>
+
+        <div class="brand-copy">
+          <h2 data-i18n="brandHeadline">طريقك المنظم لإتقان اللغة الإنجليزية بثقة</h2>
+          <p data-i18n="brandDesc">
+            منصة تعليمية متكاملة للبالغين تجمع بين الدراسة المنهجية، الممارسة التفاعلية، والمتابعة المستمرة.
+          </p>
+
+          <ul class="brand-highlights">
+            <li>
+              <span class="brand-check" aria-hidden="true">✓</span>
+              <span data-i18n="bullet1">مستويات منظمة من A1 إلى C2</span>
+            </li>
+            <li>
+              <span class="brand-check" aria-hidden="true">✓</span>
+              <span data-i18n="bullet2">اختبارات تحديد مستوى تلقائية</span>
+            </li>
+            <li>
+              <span class="brand-check" aria-hidden="true">✓</span>
+              <span data-i18n="bullet3">شهادات إتمام معتمدة بكود تحقق</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/student-auth.js"></script>
+</body>
+</html>

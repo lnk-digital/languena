@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Languena Language Academy — Student Dashboard Styles
+   Extends css/design-system.css
+   ========================================================================== */
+
+.utility-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.utility-icon-btn:hover {
+  background: var(--bg-soft);
+  border-color: var(--periwinkle);
+}
+
+/* Notification Dropdown */
+.notif-wrapper {
+  position: relative;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  inset-inline-end: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.notif-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  width: 320px;
+  max-height: 380px;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lg);
+  z-index: 150;
+  display: none;
+  padding: 14px;
+}
+
+.notif-dropdown.open {
+  display: block;
+}
+
+.notif-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.notif-item {
+  padding: 10px;
+  border-radius: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-item.unread {
+  background: var(--bg-soft);
+}
+
+.notif-time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 3-Day Renewal Alert Banner */
+.renewal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 14px 20px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-card);
+  background: var(--warning-bg);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--text-main);
+}
+
+.renewal-banner-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Welcome Banner with Whitelisted Image & Brand Gradient Overlay */
+.student-welcome-banner {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  padding: 28px;
+  margin-bottom: 24px;
+  color: #FFFFFF;
+  background-color: var(--primary-dark);
+  background-image:
+    linear-gradient(135deg, rgba(45, 33, 77, 0.92) 0%, rgba(74, 53, 122, 0.84) 52%, rgba(88, 99, 184, 0.78) 100%),
+    url('../../assets/images/offers-online-hero-600x420-78d89353.webp');
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-md);
+}
+
+.welcome-banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.welcome-user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.welcome-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.welcome-title {
+  color: #FFFFFF;
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.welcome-sub {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+}
+
+.welcome-level-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.welcome-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.welcome-stat-box {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 12px 16px;
+  backdrop-filter: blur(4px);
+}
+
+.welcome-stat-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.welcome-stat-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Enrolled Courses Grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.enrolled-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.enrolled-thumb {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+}
+
+.enrolled-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.enrolled-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.enrolled-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Two-Column Grid for Forms & Lists */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+/* Rejection Reason Box */
+.rejection-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+/* Ticket Card */
+.ticket-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  margin-bottom: 12px;
+}
+
+.ticket-reply-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border-inline-start: 3px solid var(--periwinkle);
+  font-size: 0.875rem;
+}
+
+/* Exam Modal Questions */
+.exam-question-box {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  margin-bottom: 14px;
+}
+
+.exam-option-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.exam-option-label:hover {
+  background: var(--bg-card);
+}
+
+/* Printable Certificate Preview */
+.certificate-preview {
+  position: relative;
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #2D214D;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.92)),
+    url('../../assets/images/img-·-certificates-placeholder-from-reference-1-974a2766.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.certificate-preview h3,
+.certificate-preview p {
+  color: #2D214D;
+}
+
+.certificate-serial {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(74, 53, 122, 0.1);
+  color: #4A357A;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Profile Card */
+.profile-header-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Responsive Navbar Adjustments */
+@media (max-width: 760px) {
+  .portal-navbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .portal-navbar-brand span {
+    display: none;
+  }
+
+  .notif-dropdown {
+    width: 280px;
+  }
+}
+
+/* Print Rules for Certificate */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #certModalBackdrop,
+  #certModalBackdrop * {
+    visibility: visible;
+  }
+
+  #certModalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: #FFFFFF;
+    padding: 0;
+  }
+
+  #certModalBackdrop .modal {
+    box-shadow: none;
+    border: none;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  #certModalBackdrop .modal-header,
+  #certModalBackdrop .modal-footer {
+    display: none;
+  }
+}

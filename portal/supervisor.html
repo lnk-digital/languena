@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة المشرف — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/supervisor.css">
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="navTitle">Languena — المشرف</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات المشرف">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <!-- Notifications Dropdown -->
+      <div class="notif-wrapper">
+        <button type="button" id="btnNotif" class="utility-icon-btn" aria-label="الإشعارات" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span data-i18n="notifications">الإشعارات</span>
+          <span id="notifBadge" class="notif-badge" style="display: none;">0</span>
+        </button>
+        <div id="notifDropdown" class="notif-dropdown" role="region" aria-label="قائمة الإشعارات">
+          <div class="notif-dropdown-header">
+            <span data-i18n="notifications">الإشعارات</span>
+          </div>
+          <div id="notifList"></div>
+        </div>
+      </div>
+
+      <button type="button" id="btnLogout" class="btn btn-ghost btn-sm" data-i18n="logout">
+        تسجيل الخروج
+      </button>
+    </nav>
+  </header>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar" aria-label="القائمة الجانبية">
+      <button type="button" class="sidebar-link" data-section="payments" data-perm="payments">
+        <span data-i18n="navPayments">المدفوعات والاشتراكات</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="students" data-perm="students">
+        <span data-i18n="navStudents">الطلاب</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="groups" data-perm="groups">
+        <span data-i18n="navGroups">المجموعات والمحتوى</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="tickets" data-perm="tickets">
+        <span data-i18n="navTickets">تذاكر الدعم الفني</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="reports">
+        <span data-i18n="navReports">المتابعة والتقارير</span>
+      </button>
+      <button type="button" class="sidebar-link" data-section="messages">
+        <span data-i18n="navMessages">التواصل الداخلي</span>
+      </button>
+    </aside>
+
+    <main class="dashboard-main">
+      <!-- Welcome Banner (Displayed on Default Section) -->
+      <div id="supervisorWelcomeBanner" class="supervisor-welcome-banner">
+        <div class="welcome-banner-top">
+          <div class="welcome-user-info">
+            <img id="welcomeAvatar" class="welcome-avatar" src="../assets/images/ofr-avatar-n-589645d6.png" alt="صورة المشرف" loading="lazy">
+            <div>
+              <h1 id="welcomeGreeting" class="welcome-title"></h1>
+              <p id="welcomeSubtext" class="welcome-sub" data-i18n="welcomeSub">متابعة العمليات اليومية والطلاب والمجموعات</p>
+            </div>
+          </div>
+          <span class="welcome-role-badge" data-i18n="supervisorBadge">مشرف العمليات</span>
+        </div>
+
+        <div class="welcome-stats-row">
+          <div class="welcome-stat-box">
+            <div class="welcome-stat-label" data-i18n="statPendingPayments">طلبات معلقة</div>
+            <div id="statPendingCount" class="welcome-stat-val">0</div>
+          </div>
+          <div class="welcome-stat-box">
+            <div class="welcome-stat-label" data-i18n="statOpenTickets">تذاكر مفتوحة</div>
+            <div id="statOpenTicketsCount" class="welcome-stat-val">0</div>
+          </div>
+          <div class="welcome-stat-box">
+            <div class="welcome-stat-label" data-i18n="statInactiveStudents">طلاب منقطعين</div>
+            <div id="statInactiveCount" class="welcome-stat-val">0</div>
+          </div>
+          <div class="welcome-stat-box">
+            <div class="welcome-stat-label" data-i18n="statActiveSubs">اشتراكات نشطة</div>
+            <div id="statActiveSubsCount" class="welcome-stat-val">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 1: Payments & Subscriptions -->
+      <section id="section-payments" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="paymentsHeading">مراجعة المدفوعات</h2>
+        </div>
+
+        <div class="tabs" id="paymentFilterTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-filter="pending" data-i18n="filterPending">قيد الانتظار</button>
+          <button type="button" class="tab-btn" data-filter="approved" data-i18n="filterApproved">مقبول</button>
+          <button type="button" class="tab-btn" data-filter="rejected" data-i18n="filterRejected">مرفوض</button>
+          <button type="button" class="tab-btn" data-filter="all" data-i18n="filterAll">الكل</button>
+        </div>
+
+        <div class="card" style="margin-bottom: 28px;">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colStudent">الطالب</th>
+                  <th data-i18n="colCourse">الكورس</th>
+                  <th data-i18n="colAmount">المبلغ</th>
+                  <th data-i18n="colMethod">طريقة الدفع</th>
+                  <th data-i18n="colSenderRef">رقم المرسل / المرجع</th>
+                  <th data-i18n="colCoupon">الكوبون</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="subsHeading">الاشتراكات النشطة والمجموعات</h2>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colStudent">الطالب</th>
+                  <th data-i18n="colCourse">الكورس</th>
+                  <th data-i18n="colGroup">المجموعة</th>
+                  <th data-i18n="colExpires">تاريخ الانتهاء</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="enrollmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Students Management -->
+      <section id="section-students" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="studentsHeading">إدارة الطلاب</h2>
+          <div class="section-actions search-bar-wrap">
+            <input type="search" id="studentSearchInput" class="form-input search-input-sm" data-i18n-placeholder="phSearchStudents" placeholder="بحث بالاسم، البريد، أو الهاتف...">
+            <button type="button" id="btnAddStudent" class="btn btn-primary btn-sm" data-i18n="addStudentBtn">إضافة طالب</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colStudent">الطالب</th>
+                  <th data-i18n="colEmail">البريد الإلكتروني</th>
+                  <th data-i18n="colPhone">الهاتف / واتساب</th>
+                  <th data-i18n="colLevel">المستوى</th>
+                  <th data-i18n="colStatus">الحالة</th>
+                  <th data-i18n="colDevice">الجهاز المرتبط</th>
+                  <th data-i18n="colActions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Groups & Content -->
+      <section id="section-groups" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="groupsHeading">المجموعات الدراسية</h2>
+          <div class="section-actions">
+            <button type="button" id="btnCreateGroup" class="btn btn-primary btn-sm" data-i18n="createGroupBtn">إنشاء مجموعة جديدة</button>
+          </div>
+        </div>
+
+        <div id="groupsGrid" class="cards-grid" style="margin-bottom: 28px;"></div>
+
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="coursesContentHeading">الكورسات وروابط المجموعات والمحاضرات</h2>
+        </div>
+
+        <div id="coursesContentGrid" class="cards-grid"></div>
+      </section>
+
+      <!-- Section 4: Support Tickets -->
+      <section id="section-tickets" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="ticketsHeading">تذاكر الدعم الفني</h2>
+        </div>
+
+        <div class="tabs" id="ticketFilterTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-filter="open" data-i18n="ticketOpen">مفتوحة</button>
+          <button type="button" class="tab-btn" data-filter="in_progress" data-i18n="ticketInProgress">قيد المعالجة</button>
+          <button type="button" class="tab-btn" data-filter="closed" data-i18n="ticketClosed">مغلقة</button>
+          <button type="button" class="tab-btn" data-filter="all" data-i18n="filterAll">الكل</button>
+        </div>
+
+        <div id="ticketsList" class="tickets-list"></div>
+      </section>
+
+      <!-- Section 5: Follow-up Alerts & Reports -->
+      <section id="section-reports" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="reportsHeading">المتابعة والتقارير</h2>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-card-label" data-i18n="repNewStudents">طلاب جدد (آخر 7 أيام)</span>
+            <span id="repNewStudentsVal" class="stat-card-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label" data-i18n="repApprovedPayments">مدفوعات مقبولة / معلقة</span>
+            <span id="repPaymentsVal" class="stat-card-value">0 / 0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label" data-i18n="repTeacherChanges">تحديثات المعلمين للطلاب</span>
+            <span id="repTeacherChangesVal" class="stat-card-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label" data-i18n="repResolvedTickets">تذاكر تم حلها</span>
+            <span id="repResolvedTicketsVal" class="stat-card-value">0</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 24px;">
+          <!-- Inactive Students Alert -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="inactiveAlertTitle">الطلاب المنقطعون</h3>
+              <span id="inactiveThresholdBadge" class="badge badge-warning"></span>
+            </div>
+            <div id="inactiveStudentsList"></div>
+          </div>
+
+          <!-- Stalled Groups/Courses Alert -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="stalledGroupsTitle">المجموعات المتوقفة</h3>
+            </div>
+            <div id="stalledGroupsList"></div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Log -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title" data-i18n="recentActivityTitle">سجل النشاط الأخير</h3>
+          </div>
+          <div id="activityFeedList" class="activity-list"></div>
+        </div>
+      </section>
+
+      <!-- Section 6: Internal Messages -->
+      <section id="section-messages" class="dashboard-section" style="display: none;">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="messagesHeading">التواصل الداخلي</h2>
+        </div>
+
+        <div class="tabs" id="messageRoleFilterTabs" role="tablist">
+          <button type="button" class="tab-btn active" data-role-filter="all" data-i18n="filterAll">الكل</button>
+          <button type="button" class="tab-btn" data-role-filter="admin" data-i18n="roleAdmin">الإدارة</button>
+          <button type="button" class="tab-btn" data-role-filter="teacher" data-i18n="roleTeachers">المعلمون</button>
+        </div>
+
+        <div class="card">
+          <div id="internalMessagesThread" class="messages-thread"></div>
+
+          <form id="internalMessageForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="msgRecipientSelect" data-i18n="labelRecipient">المستلم</label>
+                <select id="msgRecipientSelect" class="form-select" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="msgTextInput" data-i18n="labelMessage">نص الرسالة</label>
+                <input type="text" id="msgTextInput" class="form-input" data-i18n-placeholder="phMessage" placeholder="اكتب رسالتك هنا..." required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="sendMsgBtn">إرسال</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Receipt Preview -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="receiptModalTitle" class="card-title" data-i18n="receiptModalTitle">تفاصيل إيصال الدفع</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="receiptModal" aria-label="إغلاق">×</button>
+      </div>
+      <div id="receiptModalBody"></div>
+      <div class="modal-footer" id="receiptModalFooter">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="receiptModal" data-i18n="closeBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reject Payment -->
+  <div id="rejectModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="rejectModalTitle" class="card-title" data-i18n="rejectModalTitle">رفض طلب الدفع</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="rejectModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="rejectPaymentForm">
+        <input type="hidden" id="rejectPaymentId">
+        <div class="form-group">
+          <label class="form-label" for="rejectReasonInput" data-i18n="labelRejectReason">سبب الرفض</label>
+          <textarea id="rejectReasonInput" class="form-input" data-i18n-placeholder="phRejectReason" placeholder="اكتب سبب الرفض ليظهر للطالب..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="rejectModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-danger btn-sm" data-i18n="confirmRejectBtn">تأكيد الرفض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Transfer Group -->
+  <div id="transferGroupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="transferModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="transferModalTitle" class="card-title" data-i18n="transferModalTitle">نقل الطالب إلى مجموعة أخرى</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="transferGroupModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="transferGroupForm">
+        <input type="hidden" id="transferEnrollmentId">
+        <p id="transferStudentInfo" style="margin-bottom: 14px; font-size: 0.92rem; color: var(--text-muted);"></p>
+        <div class="form-group">
+          <label class="form-label" for="transferTargetGroupSelect" data-i18n="labelNewGroup">المجموعة الجديدة</label>
+          <select id="transferTargetGroupSelect" class="form-select" required></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="transferGroupModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Student -->
+  <div id="studentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="studentModalTitle" class="card-title" data-i18n="addStudentBtn">إضافة طالب</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="studentModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="stuEditId">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="stuNameInput" data-i18n="labelName">الاسم</label>
+            <input type="text" id="stuNameInput" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stuEmailInput" data-i18n="colEmail">البريد الإلكتروني</label>
+            <input type="email" id="stuEmailInput" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="stuPhoneInput" data-i18n="labelPhone">رقم الهاتف</label>
+            <input type="text" id="stuPhoneInput" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stuWhatsappInput" data-i18n="labelWhatsapp">رقم الواتساب</label>
+            <input type="text" id="stuWhatsappInput" class="form-input">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="stuLevelSelect" data-i18n="colLevel">المستوى</label>
+            <select id="stuLevelSelect" class="form-select">
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="B1">B1</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stuStatusSelect" data-i18n="colStatus">الحالة</label>
+            <select id="stuStatusSelect" class="form-select">
+              <option value="active" data-i18n="statusActive">نشط</option>
+              <option value="suspended" data-i18n="statusSuspended">موقوف</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" id="stuPasswordGroup">
+          <label class="form-label" for="stuPasswordInput" data-i18n="labelPassword">كلمة المرور</label>
+          <input type="password" id="stuPasswordInput" class="form-input" placeholder="123456">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="studentModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Delete Student -->
+  <div id="deleteStudentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteStudentTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="deleteStudentTitle" class="card-title" data-i18n="deleteStudentTitle">تأكيد حذف الطالب</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="deleteStudentModal" aria-label="إغلاق">×</button>
+      </div>
+      <p id="deleteStudentText" style="margin-bottom: 16px;"></p>
+      <input type="hidden" id="deleteStudentId">
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="deleteStudentModal" data-i18n="cancelBtn">إلغاء</button>
+        <button type="button" id="btnConfirmDeleteStudent" class="btn btn-danger btn-sm" data-i18n="deleteBtn">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Group -->
+  <div id="groupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="groupModalTitle" class="card-title" data-i18n="createGroupBtn">إنشاء مجموعة جديدة</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="groupModal" aria-label="إغلاق">×</button>
+      </div>
+      <form id="createGroupForm">
+        <div class="form-group">
+          <label class="form-label" for="grpNameInput" data-i18n="labelGroupName">اسم المجموعة</label>
+          <input type="text" id="grpNameInput" class="form-input" data-i18n-placeholder="phGroupName" placeholder="مثال: المستوى B1 — مجموعة 3" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="grpCourseSelect" data-i18n="colCourse">الكورس</label>
+            <select id="grpCourseSelect" class="form-select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="grpTeacherSelect" data-i18n="labelTeacher">المعلم</label>
+            <select id="grpTeacherSelect" class="form-select" required></select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="grpScheduleInput" data-i18n="labelSchedule">المواعيد</label>
+          <input type="text" id="grpScheduleInput" class="form-input" data-i18n-placeholder="phSchedule" placeholder="مثال: السبت والثلاثاء — 8:00 م" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="groupModal" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveBtn">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Course Lectures Management -->
+  <div id="lecturesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lecturesModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="lecturesModalTitle" class="card-title" data-i18n="lecturesModalTitle">إدارة محاضرات الكورس</h3>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal="lecturesModal" aria-label="إغلاق">×</button>
+      </div>
+      <input type="hidden" id="lecCourseId">
+      <div id="courseLecturesList" style="max-height: 240px; overflow-y: auto; margin-bottom: 16px;"></div>
+      <form id="addLectureForm" style="border-top: 1px solid var(--border); padding-top: 14px;">
+        <h4 style="font-size: 0.95rem; margin-bottom: 10px;" data-i18n="addLectureHeading">إضافة محاضرة جديدة</h4>
+        <div class="form-group">
+          <label class="form-label" for="lecTitleInput" data-i18n="labelLecTitle">عنوان المحاضرة</label>
+          <input type="text" id="lecTitleInput" class="form-input" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="lecDurationInput" data-i18n="labelDuration">المدة</label>
+            <input type="text" id="lecDurationInput" class="form-input" value="60 دقيقة" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lecDateInput" data-i18n="labelScheduleDate">تاريخ الجدولة</label>
+            <input type="date" id="lecDateInput" class="form-input" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lecPdfInput" data-i18n="labelPdfUrl">رابط الملف (PDF)</label>
+          <input type="text" id="lecPdfInput" class="form-input" value="assets/lesson-notes.pdf">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="lecturesModal" data-i18n="closeBtn">إغلاق</button>
+          <button type="submit" class="btn btn-primary btn-sm" data-i18n="addBtn">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/supervisor.js"></script>
+</body>
+</html>

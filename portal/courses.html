@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكورسات — أكاديمية Languena للغات</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" id="hello-elementor-css" href="../assets/css/style.min-c0f6d6d4.css" media="all" />
+  <link rel="stylesheet" id="elementor-frontend-css" href="../assets/css/frontend.min-e0f9d74f.css" media="all" />
+  <link rel="stylesheet" id="widget-nav-menu-css" href="../assets/css/widget-nav-menu-rtl.min-aa01e761.css" media="all" />
+  <link rel="stylesheet" id="widget-heading-css" href="../assets/css/widget-heading-rtl.min-bca83dc3.css" media="all" />
+  <link rel="stylesheet" id="widget-icon-list-css" href="../assets/css/widget-icon-list-rtl.min-6c886fa0.css" media="all" />
+  <link rel="stylesheet" id="widget-social-icons-css" href="../assets/css/widget-social-icons-rtl.min-de4d340e.css" media="all" />
+  <link rel="stylesheet" id="widget-divider-css" href="../assets/css/widget-divider-rtl.min-3c4b28ab.css" media="all" />
+  <link rel="stylesheet" id="elementor-icons-css" href="../assets/css/elementor-icons.min-fef639e0.css" media="all" />
+  <link rel="stylesheet" id="elementor-post-7-css" href="../assets/css/post-7-a636823b.css" media="all" />
+  <link rel="stylesheet" id="elementor-post-26728-css" href="../assets/css/post-26728-8bb0b850.css" media="all" />
+  <link rel="stylesheet" id="elementor-post-17661-css" href="../assets/css/post-17661-6109fd8d.css" media="all" />
+  <link rel="stylesheet" id="elementor-post-27149-css" href="../assets/css/post-27149-89f053e7.css" media="all" />
+  <link rel="stylesheet" id="elementor-gf-alexandria-css" href="../assets/css/css-0118580d.css" media="all" />
+  <link rel="stylesheet" id="elementor-gf-worksans-css" href="../assets/css/css-3c93adc0.css" media="all" />
+  <link rel="stylesheet" id="elementor-icons-shared-0-css" href="../assets/css/fontawesome.min-34c63c31.css" media="all" />
+  <link rel="stylesheet" id="elementor-icons-fa-solid-css" href="../assets/css/solid.min-a61f14d2.css" media="all" />
+  <link rel="stylesheet" href="css/design-system.css">
+  <script id="jquery-core-js" src="../assets/js/jquery.min-6fe51829.js"></script>
+  <script id="jquery-migrate-js" src="../assets/js/jquery-migrate.min-2562a751.js"></script>
+  <style>
+    .courses-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .utility-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .utility-icon-btn:hover {
+      background: var(--bg-soft);
+      border-color: var(--periwinkle);
+    }
+
+    /* Compact Hero + Placement Test Strip */
+    .courses-hero {
+      margin-bottom: 24px;
+    }
+
+    .courses-hero-title {
+      font-size: 1.625rem;
+      margin-bottom: 6px;
+    }
+
+    .courses-hero-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .placement-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .placement-strip-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .placement-strip-thumb {
+      width: 88px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .placement-strip-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .placement-strip-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Stacked 6-Course List */
+    .courses-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .course-row-card {
+      display: flex;
+      align-items: stretch;
+      gap: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .course-row-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(88, 99, 184, 0.35);
+    }
+
+    .course-row-thumb {
+      width: 240px;
+      height: 148px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+    }
+
+    .course-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .course-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .course-row-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .course-level-badge {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--brand-gradient);
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+
+    .course-row-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .course-row-price {
+      text-align: end;
+      flex-shrink: 0;
+    }
+
+    .course-price-amount {
+      font-size: 1.1875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .course-price-amount {
+      color: var(--accent);
+    }
+
+    .course-price-billing {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .course-row-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .course-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .course-meta-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .course-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .course-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Payment Modal Specifics */
+    .payment-summary-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .payment-method-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .payment-method-card.selected {
+      border-color: var(--periwinkle);
+      background: var(--bg-soft);
+    }
+
+    .payment-method-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .payment-account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .coupon-feedback {
+      font-size: 0.8125rem;
+      margin-top: 4px;
+    }
+
+    .coupon-feedback.valid {
+      color: var(--success);
+    }
+
+    .coupon-feedback.invalid {
+      color: var(--danger);
+    }
+
+    .receipt-preview-wrap {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: var(--bg-soft);
+    }
+
+    .receipt-preview-wrap.visible {
+      display: flex;
+    }
+
+    .receipt-preview-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-state-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .modal-state-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .modal-state-icon.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    @media (max-width: 760px) {
+      .portal-navbar {
+        padding: 0 14px;
+      }
+
+      .portal-navbar-brand span {
+        font-size: 0.95rem;
+      }
+
+      .placement-strip {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .course-row-card {
+        flex-direction: column;
+      }
+
+      .course-row-thumb {
+        width: 100%;
+        height: 180px;
+      }
+
+      .course-row-price {
+        text-align: start;
+      }
+
+      .payment-methods-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <style>
+    .elementor a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .portal-tools-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .portal-tools-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    [data-theme="dark"] .rev-card {
+      background: var(--bg-card);
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .rev-text,
+    [data-theme="dark"] .rev-author-name,
+    [data-theme="dark"] .elementor-element-852d005 .elementor-heading-title {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+		<header data-elementor-type="header" data-elementor-id="17661" class="elementor elementor-17661 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-b88989e elementor-section-full_width elementor-hidden-mobile elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="b88989e" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-939f080" data-id="939f080" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-a136b25 elementor-widget elementor-widget-html" data-id="a136b25" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<style>
+
+  .fbs-root {
+
+    --fbs-pad: 150px; /* مطابق للسكشن اللي تحت تماماً */
+
+    direction: rtl;
+
+    font-family: 'Alexandria', 'Tahoma', sans-serif;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+  }
+
+  /* المساحة اللي البوكسات بتتحرك فيها */
+
+  .fbs-stage {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    min-height: 100px;
+
+    box-sizing: border-box;
+
+  }
+
+  .fbs-item {
+
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 26px 14px 14px;
+
+    color: #fff;
+
+    text-align: right;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+
+    border-radius: 20px;
+
+  }
+
+  .fbs-icon {
+
+    flex: 0 0 auto;
+
+    width: 75px;
+
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #fff;
+
+    border-radius: 16px;
+
+    color: #5BA4CF;
+
+  }
+
+  .fbs-icon svg { width: 38px; height: 38px; }
+
+  .fbs-text { min-width: 0; text-align: right; }
+
+  
+
+  /* التعديل هنا للعنوان والوصف بالخط Alexandria */
+
+  .fbs-title { 
+
+    margin: 0 0 4px; 
+
+    font-size: 20px; 
+
+    font-weight: 600; 
+
+    line-height: 1.2; 
+
+    font-family: 'Alexandria', sans-serif;
+
+  }
+
+  .fbs-sub { 
+
+    margin: 0; 
+
+    font-size: 14px; 
+
+    font-weight: 400; 
+
+    line-height: 1.3; 
+
+    opacity: 0.92; 
+
+    font-family: 'Alexandria', sans-serif;
+
+  }
+
+  /* لاب توب (متطابق مع ميديا كويري السكشن التحتاني) */
+
+  @media (max-width: 1280px) {
+
+    .fbs-root { --fbs-pad: 60px; }
+
+    .fbs-icon { width: 64px; height: 64px; }
+
+    .fbs-icon svg { width: 32px; height: 32px; }
+
+    .fbs-title { font-size: 18px; }
+
+    .fbs-sub { font-size: 13px; }
+
+    .fbs-item { padding: 12px 22px 12px 12px; }
+
+  }
+
+  /* تابلت */
+
+  @media (max-width: 1024px) {
+
+    .fbs-root { --fbs-pad: 24px; }
+
+  }
+
+  /* موبايل */
+
+  @media (max-width: 767px) {
+
+    .fbs-root { --fbs-pad: 16px; }
+
+    .fbs-item { padding: 12px 20px 12px 12px; }
+
+  }
+
+</style>
+
+<link href="../assets/css/css2-ec19182d.css" rel="stylesheet">
+
+<div class="fbs-root" id="fbs">
+
+  <div class="fbs-stage">
+
+    <!-- بوكس 1 -->
+
+    <div class="fbs-item">
+
+      <div class="fbs-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 13h18M12 8v13"/><path d="M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg>
+
+      </div>
+
+      <div class="fbs-text">
+
+        <p class="fbs-title">عرض الجمعة البيضا</p>
+
+        <p class="fbs-sub">خصومات على الكورس والمواعيد</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 2 -->
+
+    <div class="fbs-item">
+
+      <div class="fbs-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16l8-8"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg>
+
+      </div>
+
+      <div class="fbs-text">
+
+        <p class="fbs-title">خصم %50</p>
+
+        <p class="fbs-sub">على الكورس</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 3 -->
+
+    <div class="fbs-item">
+
+      <div class="fbs-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+
+      </div>
+
+      <div class="fbs-text">
+
+        <p class="fbs-title">خصم %70</p>
+
+        <p class="fbs-sub">على المواعيد الصباحية</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 4 -->
+
+    <div class="fbs-item">
+
+      <div class="fbs-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+
+      </div>
+
+      <div class="fbs-text">
+
+        <p class="fbs-title">أونلاين</p>
+
+        <p class="fbs-sub">أو في الفرع</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 5 -->
+
+    <div class="fbs-item">
+
+      <div class="fbs-icon">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+
+      </div>
+
+      <div class="fbs-text">
+
+        <p class="fbs-title">منهج معتمد</p>
+
+        <p class="fbs-sub">من Pearson</p>
+
+      </div>
+
+    </div>
+
+    
+
+  </div>
+
+</div>
+
+<script>
+
+  (function () {
+
+    var root = document.getElementById('fbs');
+
+    var stage = root.querySelector('.fbs-stage');
+
+    var items = Array.prototype.slice.call(stage.querySelectorAll('.fbs-item'));
+
+    var n = items.length;
+
+    var vis = 3, idx = 0, cw = 0, pad = 0, ws = [];
+
+    var timer = null, resizeT = null, teleportT = null;
+
+    var DUR = 600;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getVis() {
+
+      var w = window.innerWidth;
+
+      return Math.min(w > 1024 ? 3 : (w > 767 ? 2 : 1), n);
+
+    }
+
+    function measure() {
+
+      vis = getVis();
+
+      cw = stage.clientWidth;
+
+      pad = parseFloat(getComputedStyle(root).getPropertyValue('--fbs-pad')) || 0;
+
+      
+
+      items.forEach(function (el) {
+
+        el.style.transition = 'none';
+
+        el.style.width = 'auto';
+
+        el.style.maxWidth = 'none';
+
+        el.style.whiteSpace = 'nowrap';
+
+      });
+
+      var maxH = 0;
+
+      ws = items.map(function (el) {
+
+        maxH = Math.max(maxH, el.offsetHeight);
+
+        return el.offsetWidth;
+
+      });
+
+      stage.style.height = maxH + 'px';
+
+    }
+
+    function visiblePositions(startIdx) {
+
+      var W = cw - (2 * pad);
+
+      var list = [], sum = 0, k;
+
+      for (k = 0; k < vis; k++) {
+
+        var i = (startIdx + k) % n;
+
+        list.push(i);
+
+        sum += ws[i];
+
+      }
+
+      var gap = vis > 1 ? (W - sum) / (vis - 1) : 0;
+
+      var pos = {}, r = pad;
+
+      
+
+      list.forEach(function (i) {
+
+        pos[i] = r;
+
+        r += ws[i] + gap;
+
+      });
+
+      return pos;
+
+    }
+
+    function place(startIdx, animate, exitingIdx) {
+
+      var pos = visiblePositions(startIdx);
+
+      items.forEach(function (el, i) {
+
+        el.style.transition = animate ? 'right ' + DUR + 'ms ease' : 'none';
+
+        if (i === exitingIdx) {
+
+          el.style.right = (-ws[i] - 50) + 'px';         
+
+        } else if (pos[i] !== undefined) {
+
+          el.style.right = pos[i] + 'px';               
+
+        } else {
+
+          el.style.right = (cw + 50) + 'px';            
+
+        }
+
+      });
+
+    }
+
+    function build() {
+
+      clearTimeout(teleportT);
+
+      measure();
+
+      place(idx, false, -1);
+
+    }
+
+    function next() {
+
+      if (n <= vis) return;
+
+      var leaving = idx;
+
+      idx = (idx + 1) % n;
+
+      place(idx, true, leaving);
+
+      teleportT = setTimeout(function () {
+
+        var el = items[leaving];
+
+        el.style.transition = 'none';
+
+        el.style.right = (cw + 50) + 'px';              
+
+      }, DUR + 50);
+
+    }
+
+    function start() {
+
+      if (reduceMotion || timer || n <= vis) return;
+
+      timer = setInterval(next, 3000);
+
+    }
+
+    function stop() {
+
+      clearInterval(timer);
+
+      timer = null;
+
+    }
+
+    root.addEventListener('mouseenter', stop);
+
+    root.addEventListener('mouseleave', start);
+
+    window.addEventListener('resize', function () {
+
+      clearTimeout(resizeT);
+
+      resizeT = setTimeout(build, 150);
+
+    });
+
+    window.addEventListener('load', build);
+
+    if (document.fonts && document.fonts.ready) {
+
+      document.fonts.ready.then(build);
+
+    }
+
+    build();
+
+    start();
+
+  })();
+
+</script>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-db07b09 elementor-section-full_width elementor-hidden-desktop elementor-hidden-tablet elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="db07b09" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-c243bb0" data-id="c243bb0" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1ea45e2 elementor-widget elementor-widget-html" data-id="1ea45e2" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<style>
+
+  .fbs-root-mob {
+
+    direction: rtl;
+
+    font-family: 'Alexandria', 'Tahoma', sans-serif;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 16px;
+
+  }
+
+  /* المساحة الخاصة بالموبايل */
+
+  .fbs-stage-mob {
+
+    position: relative;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    min-height: 100px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+  }
+
+  .fbs-item-mob {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 100%;
+
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 20px 12px 12px;
+
+    color: #fff;
+
+    text-align: right;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+
+    border-radius: 20px;
+
+  }
+
+  .fbs-icon-mob {
+
+    flex: 0 0 auto;
+
+    width: 64px;
+
+    height: 64px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #fff;
+
+    border-radius: 16px;
+
+    color: #5BA4CF;
+
+  }
+
+  .fbs-icon-mob svg { width: 32px; height: 32px; }
+
+  .fbs-text-mob { min-width: 0; text-align: right; }
+
+  
+
+  .fbs-title-mob { 
+
+    margin: 0 0 4px; 
+
+    font-size: 20px; 
+
+    font-weight: 600; 
+
+    line-height: 1.2; 
+
+    font-family: 'Alexandria', sans-serif;
+
+    white-space: normal;
+
+  }
+
+  .fbs-sub-mob { 
+
+    margin: 0; 
+
+    font-size: 14px; 
+
+    font-weight: 400; 
+
+    line-height: 1.3; 
+
+    opacity: 0.92; 
+
+    font-family: 'Alexandria', sans-serif;
+
+    white-space: normal;
+
+  }
+
+</style>
+
+<link href="../assets/css/css2-ec19182d.css" rel="stylesheet">
+
+<div class="fbs-root-mob" id="fbsMob">
+
+  <div class="fbs-stage-mob">
+
+    <!-- بوكس 1 -->
+
+    <div class="fbs-item-mob">
+
+      <div class="fbs-icon-mob">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 13h18M12 8v13"/><path d="M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg>
+
+      </div>
+
+      <div class="fbs-text-mob">
+
+        <p class="fbs-title-mob">عرض الجمعة البيضا</p>
+
+        <p class="fbs-sub-mob">خصومات على الكورس والمواعيد</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 2 -->
+
+    <div class="fbs-item-mob">
+
+      <div class="fbs-icon-mob">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16l8-8"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/></svg>
+
+      </div>
+
+      <div class="fbs-text-mob">
+
+        <p class="fbs-title-mob">خصم %50</p>
+
+        <p class="fbs-sub-mob">على الكورس</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 3 -->
+
+    <div class="fbs-item-mob">
+
+      <div class="fbs-icon-mob">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+
+      </div>
+
+      <div class="fbs-text-mob">
+
+        <p class="fbs-title-mob">خصم %70</p>
+
+        <p class="fbs-sub-mob">على المواعيد الصباحية</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 4 -->
+
+    <div class="fbs-item-mob">
+
+      <div class="fbs-icon-mob">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+
+      </div>
+
+      <div class="fbs-text-mob">
+
+        <p class="fbs-title-mob">أونلاين</p>
+
+        <p class="fbs-sub-mob">أو في الفرع</p>
+
+      </div>
+
+    </div>
+
+    <!-- بوكس 5 -->
+
+    <div class="fbs-item-mob">
+
+      <div class="fbs-icon-mob">
+
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
+
+      </div>
+
+      <div class="fbs-text-mob">
+
+        <p class="fbs-title-mob">منهج معتمد</p>
+
+        <p class="fbs-sub-mob">من Pearson</p>
+
+      </div>
+
+    </div>
+
+    
+
+  </div>
+
+</div>
+
+<script>
+
+  (function () {
+
+    var root = document.getElementById('fbsMob');
+
+    var stage = root.querySelector('.fbs-stage-mob');
+
+    var items = Array.prototype.slice.call(stage.querySelectorAll('.fbs-item-mob'));
+
+    var n = items.length;
+
+    var idx = 0;
+
+    var timer = null;
+
+    var DUR = 600;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function measure() {
+
+      var maxH = 0;
+
+      items.forEach(function (el) {
+
+        el.style.transition = 'none';
+
+        el.style.opacity = '0';
+
+        el.style.transform = 'translate(-50%, -50%) scale(0.95)';
+
+        maxH = Math.max(maxH, el.offsetHeight);
+
+      });
+
+      stage.style.height = maxH + 'px';
+
+    }
+
+    function show(index, animate) {
+
+      items.forEach(function (el, i) {
+
+        if (i === index) {
+
+          el.style.transition = animate ? 'opacity ' + DUR + 'ms ease, transform ' + DUR + 'ms ease' : 'none';
+
+          el.style.opacity = '1';
+
+          el.style.transform = 'translate(-50%, -50%) scale(1)';
+
+          el.style.zIndex = '2';
+
+        } else {
+
+          el.style.transition = animate ? 'opacity ' + DUR + 'ms ease, transform ' + DUR + 'ms ease' : 'none';
+
+          el.style.opacity = '0';
+
+          el.style.transform = 'translate(-50%, -50%) scale(0.95)';
+
+          el.style.zIndex = '1';
+
+        }
+
+      });
+
+    }
+
+    function next() {
+
+      idx = (idx + 1) % n;
+
+      show(idx, true);
+
+    }
+
+    function start() {
+
+      if (reduceMotion || timer || n <= 1) return;
+
+      timer = setInterval(next, 3000);
+
+    }
+
+    function stop() {
+
+      clearInterval(timer);
+
+      timer = null;
+
+    }
+
+    root.addEventListener('mouseenter', stop);
+
+    root.addEventListener('mouseleave', start);
+
+    measure();
+
+    show(idx, false);
+
+    start();
+
+  })();
+
+</script>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-9fe3508 elementor-section-full_width elementor-hidden-mobile elementor-section-height-min-height elementor-section-content-middle elementor-section-height-default elementor-section-items-middle magic-button-disabled-no" data-id="9fe3508" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-de51dbe" data-id="de51dbe" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d29e272 elementor-widget elementor-widget-image" data-id="d29e272" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="../index.html">
+							</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-ab85f34" data-id="ab85f34" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-6dcbe02 elementor-nav-menu__align-start elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="6dcbe02" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade">
+				<ul id="menu-1-6dcbe02" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-26728 current_page_item menu-item-29744"><a href="../index.html" aria-current="page" class="elementor-item elementor-item-active">الرئيسية</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-29009"><a href="courses.html" class="elementor-item">خدماتنا</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29010"><a href="courses.html" class="elementor-sub-item">كورس انجليزي للكبار</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-28232"><a href="courses.html" class="elementor-item">العروض</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-26684"><a href="courses.html" class="elementor-sub-item">عروض الأونلاين</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29741"><a href="teacher-login.html" class="elementor-item">المعلمون</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-6dcbe02" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-26728 current_page_item menu-item-29744"><a href="../index.html" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">الرئيسية</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-29009"><a href="courses.html" class="elementor-item" tabindex="-1">خدماتنا</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29010"><a href="courses.html" class="elementor-sub-item" tabindex="-1">كورس انجليزي للكبار</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-28232"><a href="courses.html" class="elementor-item" tabindex="-1">العروض</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-26684"><a href="courses.html" class="elementor-sub-item" tabindex="-1">عروض الأونلاين</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29741"><a href="teacher-login.html" class="elementor-item" tabindex="-1">المعلمون</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-53f3c12" data-id="53f3c12" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-d694991 elementor-widget elementor-widget-html" data-id="d694991" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<!-- ===== زرار MORE المتحرك: الصق الكود كله في Elementor > HTML widget ===== -->
+
+<!-- غيّر الرابط في href -->
+
+<link href="../assets/css/css2-ac65d951.css" rel="stylesheet">
+
+<style>
+
+.mb-wrap{
+
+  --mb-yellow:#FFFFFF;
+
+  --mb-w:165px;            /* حجم الزرار: غيّر الرقم ده بس والباقي بيتناسب */
+
+  direction:ltr;display:flex;justify-content:center;padding:0px !important;
+
+}
+
+.mb-btn{
+
+  direction:ltr;unicode-bidi:isolate;
+
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+
+  width:var(--mb-w);height:calc(var(--mb-w) * .36);
+
+  border-radius:999px;text-decoration:none;
+
+  background:linear-gradient(120deg,#4A357A 0%,#5863B8 55%,#5BA4CF 100%);
+
+  border:calc(var(--mb-w) * .012) solid var(--mb-yellow);
+
+  box-shadow:0 0 14px rgba(255,238,88,.45), inset 0 0 12px rgba(255,238,88,.12);
+
+  color:var(--mb-yellow);
+
+  transition:transform .3s ease;
+
+  animation:mb-glow 3.5s ease-in-out infinite;
+
+}
+
+.mb-btn:hover{transform:scale(1.03)}
+
+/* تثبيت لون الكلام في كل الحالات (يمنع لون الهوفر بتاع الثيم/إليمنتور) */
+
+.mb-wrap a.mb-btn,
+
+.mb-wrap a.mb-btn:link,
+
+.mb-wrap a.mb-btn:visited,
+
+.mb-wrap a.mb-btn:hover,
+
+.mb-wrap a.mb-btn:focus,
+
+.mb-wrap a.mb-btn:active,
+
+.mb-wrap a.mb-btn:hover .mb-text,
+
+.mb-wrap a.mb-btn:hover .mb-text span{
+
+  color:#FFFFFF !important;
+
+  text-decoration:none !important;
+
+  background-color:transparent;
+
+}
+
+.mb-wrap a.mb-btn,
+
+.mb-wrap a.mb-btn:hover{
+
+  background-image:linear-gradient(120deg,#4A357A 0%,#5863B8 55%,#5BA4CF 100%) !important;
+
+}
+
+.mb-wrap a.mb-btn:hover .mb-badge text,
+
+.mb-wrap a.mb-btn:hover .mb-badge circle{fill:none;stroke:#FFFFFF}
+
+.mb-wrap a.mb-btn:hover .mb-badge text{fill:#FFFFFF;stroke:none}
+
+.mb-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* النص */
+
+.mb-text{
+
+  direction:ltr;unicode-bidi:isolate;
+
+  display:flex;flex-direction:row;align-items:center;
+
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;font-weight:600;
+
+  font-size:calc(var(--mb-w) * .205);line-height:1;letter-spacing:-.02em;
+
+  position:relative;z-index:2;
+
+}
+
+.mb-badge{width:1.02em;height:1.02em;margin:0 .02em;flex:none}
+
+/* النجوم */
+
+.mb-star{position:absolute;z-index:3;transform-origin:center}
+
+.mb-star-1{width:calc(var(--mb-w) * .075);height:calc(var(--mb-w) * .075);top:12%;right:19%;animation:mb-twinkle 2.2s ease-in-out infinite}
+
+.mb-star-2{width:calc(var(--mb-w) * .05);height:calc(var(--mb-w) * .05);top:7%;right:12%;animation:mb-twinkle 2.2s ease-in-out infinite .9s}
+
+/* اللمعة اللي بتعدي (بتتقص جوا الزرار) */
+
+.mb-shine{
+
+  position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1;
+
+}
+
+.mb-shine::before{
+
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-35%;width:22%;
+
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+
+  transform:skewX(-20deg);
+
+  animation:mb-sweep 7s ease-in-out infinite;
+
+}
+
+/* الحلقة اللي بتتوسع بره الزرار */
+
+.mb-pulse{
+
+  position:absolute;inset:-4px;border-radius:999px;pointer-events:none;
+
+  border:3px solid rgba(255,238,88,.85);opacity:0;
+
+  box-shadow:0 0 12px rgba(255,238,88,.5);
+
+  animation:mb-ring 7s ease-out infinite;
+
+}
+
+@keyframes mb-sweep{
+
+  0%{left:-35%;opacity:1}
+
+  14%{left:125%;opacity:1}
+
+  15%,100%{left:125%;opacity:0}
+
+}
+
+@keyframes mb-ring{
+
+  0%{inset:-4px;opacity:1}
+
+  11%{inset:-18px;opacity:0}
+
+  100%{inset:-18px;opacity:0}
+
+}
+
+@keyframes mb-twinkle{
+
+  0%,100%{transform:scale(1) rotate(0);opacity:1}
+
+  50%{transform:scale(.55) rotate(25deg);opacity:.55}
+
+}
+
+@keyframes mb-glow{
+
+  0%,100%{filter:drop-shadow(0 0 3px rgba(255,238,88,.35))}
+
+  50%{filter:drop-shadow(0 0 9px rgba(255,238,88,.7))}
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+  .mb-btn,.mb-dash,.mb-star,.mb-shine::before,.mb-pulse{animation:none}
+
+}
+
+</style>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-7d26eef elementor-section-full_width elementor-hidden-desktop elementor-hidden-tablet elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="7d26eef" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-82a55fe" data-id="82a55fe" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-89c4302 elementor-widget elementor-widget-image" data-id="89c4302" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="../index.html">
+							</a>
+															</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-149a5d4" data-id="149a5d4" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-a4a9d79 elementor-widget elementor-widget-html" data-id="a4a9d79" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<!-- ===== زرار MORE المتحرك: الصق الكود كله في Elementor > HTML widget ===== -->
+
+<!-- غيّر الرابط في href -->
+
+<link href="../assets/css/css2-ac65d951.css" rel="stylesheet">
+
+<style>
+
+.mb-wrap{
+
+  --mb-yellow:#FFFFFF;
+
+  --mb-w:165px;            /* حجم الزرار على الكمبيوتر */
+
+  --mb-ring:18px;          /* مسافة خروج الحلقة */
+
+  direction:ltr;display:flex;justify-content:center;padding:34px;overflow:visible;
+
+}
+
+/* ===== نسخة الموبايل (أصغر) ===== */
+
+@media (max-width:767px){
+
+  .mb-wrap{
+
+    --mb-w:125px;          /* حجم الزرار على الموبايل */
+
+    --mb-ring:13px;
+
+    padding:24px;
+
+  }
+
+}
+
+.mb-btn{
+
+  direction:ltr;unicode-bidi:isolate;
+
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+
+  width:var(--mb-w);height:calc(var(--mb-w) * .36);
+
+  border-radius:999px;text-decoration:none;
+
+  background:linear-gradient(120deg,#4A357A 0%,#5863B8 55%,#5BA4CF 100%);
+
+  border:calc(var(--mb-w) * .012) solid var(--mb-yellow);
+
+  box-shadow:0 0 14px rgba(255,238,88,.45), inset 0 0 12px rgba(255,238,88,.12);
+
+  color:var(--mb-yellow);
+
+  transition:transform .3s ease;
+
+  animation:mb-glow 3.5s ease-in-out infinite;
+
+}
+
+.mb-btn:hover{transform:scale(1.03)}
+
+/* تثبيت لون الكلام في كل الحالات (يمنع لون الهوفر بتاع الثيم/إليمنتور) */
+
+.mb-wrap a.mb-btn,
+
+.mb-wrap a.mb-btn:link,
+
+.mb-wrap a.mb-btn:visited,
+
+.mb-wrap a.mb-btn:hover,
+
+.mb-wrap a.mb-btn:focus,
+
+.mb-wrap a.mb-btn:active,
+
+.mb-wrap a.mb-btn:hover .mb-text,
+
+.mb-wrap a.mb-btn:hover .mb-text span{
+
+  color:#FFFFFF !important;
+
+  text-decoration:none !important;
+
+  background-color:transparent;
+
+}
+
+.mb-wrap a.mb-btn,
+
+.mb-wrap a.mb-btn:hover{
+
+  background-image:linear-gradient(120deg,#4A357A 0%,#5863B8 55%,#5BA4CF 100%) !important;
+
+}
+
+.mb-wrap a.mb-btn:hover .mb-badge text,
+
+.mb-wrap a.mb-btn:hover .mb-badge circle{fill:none;stroke:#FFFFFF}
+
+.mb-wrap a.mb-btn:hover .mb-badge text{fill:#FFFFFF;stroke:none}
+
+.mb-btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* النص */
+
+.mb-text{
+
+  direction:ltr;unicode-bidi:isolate;
+
+  display:flex;flex-direction:row;align-items:center;
+
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;font-weight:600;
+
+  font-size:calc(var(--mb-w) * .205);line-height:1;letter-spacing:-.02em;
+
+  position:relative;z-index:2;
+
+}
+
+.mb-badge{width:1.02em;height:1.02em;margin:0 .02em;flex:none}
+
+/* النجوم */
+
+.mb-star{position:absolute;z-index:3;transform-origin:center}
+
+.mb-star-1{width:calc(var(--mb-w) * .075);height:calc(var(--mb-w) * .075);top:12%;right:19%;animation:mb-twinkle 2.2s ease-in-out infinite}
+
+.mb-star-2{width:calc(var(--mb-w) * .05);height:calc(var(--mb-w) * .05);top:7%;right:12%;animation:mb-twinkle 2.2s ease-in-out infinite .9s}
+
+/* اللمعة اللي بتعدي (بتتقص جوا الزرار) */
+
+.mb-shine{
+
+  position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1;
+
+}
+
+.mb-shine::before{
+
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-35%;width:22%;
+
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+
+  transform:skewX(-20deg);
+
+  animation:mb-sweep 7s ease-in-out infinite;
+
+}
+
+/* الحلقة اللي بتتوسع بره الزرار */
+
+.mb-pulse{
+
+  position:absolute;inset:-4px;border-radius:999px;pointer-events:none;
+
+  border:3px solid rgba(255,238,88,.85);opacity:0;
+
+  box-shadow:0 0 12px rgba(255,238,88,.5);
+
+  animation:mb-ring 7s ease-out infinite;
+
+}
+
+@keyframes mb-sweep{
+
+  0%{left:-35%;opacity:1}
+
+  14%{left:125%;opacity:1}
+
+  15%,100%{left:125%;opacity:0}
+
+}
+
+@keyframes mb-ring{
+
+  0%{inset:-4px;opacity:1}
+
+  11%{inset:calc(var(--mb-ring) * -1);opacity:0}
+
+  100%{inset:calc(var(--mb-ring) * -1);opacity:0}
+
+}
+
+@keyframes mb-twinkle{
+
+  0%,100%{transform:scale(1) rotate(0);opacity:1}
+
+  50%{transform:scale(.55) rotate(25deg);opacity:.55}
+
+}
+
+@keyframes mb-glow{
+
+  0%,100%{filter:drop-shadow(0 0 3px rgba(255,238,88,.35))}
+
+  50%{filter:drop-shadow(0 0 9px rgba(255,238,88,.7))}
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+  .mb-btn,.mb-dash,.mb-star,.mb-shine::before,.mb-pulse{animation:none}
+
+}
+
+</style>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-39eaa50" data-id="39eaa50" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-e492c1d elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="e492c1d" data-element_type="widget" data-e-type="widget" data-settings="{&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade">
+				<ul id="menu-1-e492c1d" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-26728 current_page_item menu-item-29744"><a href="../index.html" aria-current="page" class="elementor-item elementor-item-active">الرئيسية</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-29009"><a href="courses.html" class="elementor-item">خدماتنا</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29010"><a href="courses.html" class="elementor-sub-item">كورس انجليزي للكبار</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-28232"><a href="courses.html" class="elementor-item">العروض</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-26684"><a href="courses.html" class="elementor-sub-item">عروض الأونلاين</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29741"><a href="teacher-login.html" class="elementor-item">المعلمون</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-e492c1d" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-26728 current_page_item menu-item-29744"><a href="../index.html" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">الرئيسية</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-29009"><a href="courses.html" class="elementor-item" tabindex="-1">خدماتنا</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29010"><a href="courses.html" class="elementor-sub-item" tabindex="-1">كورس انجليزي للكبار</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-28232"><a href="courses.html" class="elementor-item" tabindex="-1">العروض</a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-26684"><a href="courses.html" class="elementor-sub-item" tabindex="-1">عروض الأونلاين</a></li>
+	</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29741"><a href="teacher-login.html" class="elementor-item" tabindex="-1">المعلمون</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</header>
+
+
+  <!-- Main Content -->
+  <main class="courses-container">
+    <!-- Compact Hero / Placement Test Strip -->
+    <section class="courses-hero">
+            <div class="portal-tools-bar">
+        <div class="portal-tools-group">
+          <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+            <span data-i18n="themeToggle">المظهر</span>
+          </button>
+          <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+            <span data-i18n="fontToggle">الخط</span>
+          </button>
+          <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+            <span id="langLabel">EN</span>
+          </button>
+        </div>
+        <a href="student-login.html" id="navAuthBtn" class="btn btn-primary btn-sm" data-i18n="navStudentLogin">دخول الطلاب</a>
+      </div>
+      <h1 class="courses-hero-title" data-i18n="heroTitle">مستويات اللغة الإنجليزية من (A1 – C2)</h1>
+      <p class="courses-hero-sub" data-i18n="heroSubtitle">
+        اختر المستوى المناسب لك واستعرض تفاصيل المنهج أو اشترك مباشرة لتفعيل حسابك.
+      </p>
+
+      <div class="placement-strip">
+        <div class="placement-strip-info">
+          <img
+            src="../assets/images/placement-test-600x337.webp"
+            alt="اختبار تحديد المستوى"
+            loading="lazy"
+            class="placement-strip-thumb">
+          <div>
+            <div class="placement-strip-title" data-i18n="placementTitle">غير متأكد من مستواك الحالي؟</div>
+            <div class="placement-strip-desc" data-i18n="placementDesc">
+              أجب عن 10 أسئلة سريعة لتحديد مستواك الدقيق وفق الإطار الأوروبي CEFR.
+            </div>
+          </div>
+        </div>
+        <a href="placement-test.html" class="btn btn-outline" data-i18n="placementBtn">
+          اختبار تحديد المستوى المجاني
+        </a>
+      </div>
+    </section>
+
+    <!-- Stacked 6-Course List -->
+    <section aria-label="قائمة المستويات">
+      <div id="coursesList" class="courses-stack"></div>
+    </section>
+  </main>
+
+  <!-- Student Success Stories & Bottom Banner (from Homepage) -->
+  <div data-elementor-type="wp-page" data-elementor-id="26728" class="elementor elementor-26728" data-elementor-post-type="page">
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-852d005 elementor-section-boxed elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="852d005" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6a73d1f" data-id="6a73d1f" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-bb26364 elementor-widget elementor-widget-heading" data-id="bb26364" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">قصص نجاح طلابنا</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-c288edc elementor-widget elementor-widget-heading" data-id="c288edc" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">أكتر حاجة بتلهمنا وبتحفزنا هي تجارب طلابنا معانا.</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-014bac8 elementor-widget elementor-widget-html" data-id="014bac8" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+				<div class="elementor-widget-container">
+					<style>
+
+@import url('../assets/css/css2-8d422f55.css');
+
+.rev-root {
+
+  --rev-navy:#4A357A;
+
+  --rev-blue:#5863B8;
+
+  --rev-line:#E6E6E6;
+
+  direction: rtl;
+
+  font-family: 'Cairo', sans-serif;
+
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 40px 0px;
+
+  overflow: hidden;
+
+}
+
+.rev-root * { box-sizing: border-box; margin: 0; padding: 0; outline: none !important; -webkit-tap-highlight-color: transparent; }
+
+.rev-slider-container {
+
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  padding: 10px 5px 20px 5px;
+
+}
+
+.rev-track {
+
+  display: flex;
+
+  gap: 24px;
+
+  transition: transform 0.8s cubic-bezier(0.42, 0, 0.58, 1);
+
+  will-change: transform;
+
+}
+
+/* كارد التقييم */
+
+.rev-card {
+
+  background: #ffffff;
+
+  border: 1px solid var(--rev-line);
+
+  border-radius: 20px;
+
+  padding: 28px;
+
+  flex: 0 0 calc(33.333% - 16px);
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: space-between;
+
+  min-height: 230px;
+
+  position: relative;
+
+}
+
+/* أيقونة علامة التنصيص */
+
+.rev-quote-wrapper {
+
+  display: flex;
+
+  justify-content: flex-start;
+
+  margin-bottom: 16px;
+
+}
+
+.rev-quote-icon {
+
+  width: 28px;
+
+  height: 28px;
+
+  display: block;
+
+}
+
+/* نص التقييم بخط Alexandria مقاس 16 ولون #3B2963 */
+
+.rev-text {
+
+  font-family: 'Alexandria', sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: #3B2963;
+
+  margin-bottom: 24px;
+
+  text-align: right;
+
+}
+
+/* الصف السفلي (الأيقونة أولاً على اليمين ثم الاسم على يسارها) */
+
+.rev-author-row {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  gap: 12px;
+
+  border-top: 1px solid #f0f0f0;
+
+  padding-top: 16px;
+
+}
+
+/* دائرة أفاتار الاسم */
+
+.rev-author-avatar {
+
+  width: 38px;
+
+  height: 38px;
+
+  border-radius: 50%;
+
+  background-color: #5863B8;
+
+  color: #fff;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-family: 'Montserrat', sans-serif;
+
+  font-weight: 700;
+
+  font-size: 15px;
+
+  flex-shrink: 0;
+
+}
+
+/* اسم الشخص */
+
+.rev-author-name {
+
+  font-family: 'Alexandria', sans-serif;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: #4A357A;
+
+}
+
+/* النافيجيشن (الأسهم والنقاط) */
+
+.rev-controls {
+
+  margin-top: 32px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 16px;
+
+  direction: ltr;
+
+}
+
+.rev-arrow {
+
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  border: 1px solid var(--rev-line);
+
+  background: transparent;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition: all 0.2s ease;
+
+}
+
+.rev-arrow:hover {
+
+  background-color: var(--rev-navy);
+
+  border-color: var(--rev-navy);
+
+}
+
+.rev-arrow:hover svg {
+
+  stroke: #fff;
+
+}
+
+.rev-arrow svg {
+
+  width: 20px;
+
+  height: 20px;
+
+  stroke: var(--rev-navy);
+
+  fill: none;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+
+}
+
+/* النقاط (Dots): نقطة واحدة (pill) بتنزلق فوق النقاط زي البروتوتايب */
+
+.rev-dots {
+
+  position: relative;
+
+  height: 8px;
+
+  direction: ltr;
+
+  flex-shrink: 0;
+
+}
+
+.rev-dot {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background-color: #D6D6D6;
+
+  transition: transform 0.28s ease;
+
+}
+
+.rev-pill {
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 24px;
+
+  height: 8px;
+
+  border-radius: 4px;
+
+  background-color: #5863B8;
+
+  transition: transform 0.8s cubic-bezier(0.42, 0, 0.58, 1);
+
+  pointer-events: none;
+
+  z-index: 2;
+
+}
+
+.rev-hit {
+
+  position: absolute;
+
+  top: -8px;
+
+  height: 24px;
+
+  cursor: pointer;
+
+  z-index: 3;
+
+}
+
+/* التجاوب مع شاشات الموبايل */
+
+@media(max-width: 767px) {
+
+  .rev-card {
+
+    flex: 0 0 100%;
+
+  }
+
+}
+
+</style>
+
+<div class="rev-root" id="rev-root-section">
+
+  <!-- SVG علامة التنصيص (من الملف المرفوع) -->
+
+  <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+
+    <defs>
+
+      <path id="rq-a" d="M18.6666 3.5C18.0478 3.5 17.4543 3.74583 17.0167 4.18342C16.5791 4.621 16.3333 5.21449 16.3333 5.83333V12.8333C16.3333 13.4522 16.5791 14.0457 17.0167 14.4832C17.4543 14.9208 18.0478 15.1667 18.6666 15.1667C18.9761 15.1667 19.2728 15.2896 19.4916 15.5084C19.7104 15.7272 19.8333 16.0239 19.8333 16.3333V17.5C19.8333 18.1188 19.5875 18.7123 19.1499 19.1499C18.7123 19.5875 18.1188 19.8333 17.5 19.8333C17.1906 19.8333 16.8938 19.9562 16.675 20.175C16.4562 20.3938 16.3333 20.6906 16.3333 21V23.3333C16.3333 23.6428 16.4562 23.9395 16.675 24.1583C16.8938 24.3771 17.1906 24.5 17.5 24.5C19.3565 24.5 21.137 23.7625 22.4497 22.4497C23.7625 21.137 24.5 19.3565 24.5 17.5V5.83333C24.5 5.21449 24.2541 4.621 23.8166 4.18342C23.379 3.74583 22.7855 3.5 22.1666 3.5H18.6666Z"/>
+
+      <path id="rq-b" d="M5.83333 3.5C5.21449 3.5 4.621 3.74583 4.18342 4.18342C3.74583 4.621 3.5 5.21449 3.5 5.83333V12.8333C3.5 13.4522 3.74583 14.0457 4.18342 14.4832C4.621 14.9208 5.21449 15.1667 5.83333 15.1667C6.14275 15.1667 6.4395 15.2896 6.65829 15.5084C6.87708 15.7272 7 16.0239 7 16.3333V17.5C7 18.1188 6.75417 18.7123 6.31658 19.1499C5.879 19.5875 5.28551 19.8333 4.66667 19.8333C4.35725 19.8333 4.0605 19.9562 3.84171 20.175C3.62292 20.3938 3.5 20.6906 3.5 21V23.3333C3.5 23.6428 3.62292 23.9395 3.84171 24.1583C4.0605 24.3771 4.35725 24.5 4.66667 24.5C6.52318 24.5 8.30366 23.7625 9.61641 22.4497C10.9292 21.137 11.6667 19.3565 11.6667 17.5V5.83333C11.6667 5.21449 11.4208 4.621 10.9832 4.18342C10.5457 3.74583 9.95217 3.5 9.33333 3.5H5.83333Z"/>
+
+      <clipPath id="rq-clip-a"><use href="#rq-a"/></clipPath>
+
+      <clipPath id="rq-clip-b"><use href="#rq-b"/></clipPath>
+
+    </defs>
+
+    <symbol id="icon-quote-bold" viewBox="0 0 28 28">
+
+      <use href="#rq-a" fill="#FFD200"/>
+
+      <use href="#rq-a" fill="none" stroke="#E5BF33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#rq-clip-a)"/>
+
+      <use href="#rq-b" fill="#FFD200"/>
+
+      <use href="#rq-b" fill="none" stroke="#E5BF33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#rq-clip-b)"/>
+
+    </symbol>
+
+  </svg>
+
+  <div class="rev-slider-container">
+
+    <div class="rev-track" id="rev-track">
+
+      <!-- الكارد 1 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان منعه وفيه طاقة إيجابية</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">M</div>
+
+          <span class="rev-author-name">Magdy Almohands</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 2 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان بجد تحفه والمعامله حلو اوى</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">M</div>
+
+          <span class="rev-author-name">Malak Mahmoud</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 3 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان بصراحه حلو اوي ومنظم ف الحضور وانصح اي حد عايز يتعلم انجلش يحضر languena</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">B</div>
+
+          <span class="rev-author-name">Basma Youssef</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 4 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان جميل وال teachers كويسين وبالاخص مستر محمد ايمن كويس جدا في شرحه واسلوبه في توصيل المعلومه</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">R</div>
+
+          <span class="rev-author-name">Rona Rere</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 5 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">افضل مكان لتعلم الانجليزية</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">I</div>
+
+          <span class="rev-author-name">Ibrahim Zayed</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 6 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان كويس جدا والمركز كويس جدا بصراحة والناس كويسين والمعاملة حلوة بتمني ليكوا كل التوفيق</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">M</div>
+
+          <span class="rev-author-name">Mechil Samy</span>
+
+        </div>
+
+      </div>
+
+      <!-- الكارد 7 -->
+
+      <div class="rev-card">
+
+        <div class="rev-quote-wrapper">
+
+          <svg class="rev-quote-icon" viewBox="0 0 28 28"><use href="#icon-quote-bold"/></svg>
+
+        </div>
+
+        <p class="rev-text">المكان و الناس و المعاملة لذيذة و حقيقي في حتة تانية خالص</p>
+
+        <div class="rev-author-row">
+
+          <div class="rev-author-avatar">N</div>
+
+          <span class="rev-author-name">Nahed Edwared</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- عناصر التحكم: أسهم ونقاط النافيجيشن -->
+
+  <div class="rev-controls">
+
+    <button class="rev-arrow" id="rev-next" aria-label="التالي">
+
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+
+    </button>
+
+    <div class="rev-dots" id="rev-dots"></div>
+
+    <button class="rev-arrow" id="rev-prev" aria-label="السابق">
+
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+(function(){
+
+  var track = document.getElementById('rev-track');
+
+  var cards = track.querySelectorAll('.rev-card');
+
+  var nextBtn = document.getElementById('rev-next');
+
+  var prevBtn = document.getElementById('rev-prev');
+
+  var dotsContainer = document.getElementById('rev-dots');
+
+  var currentIndex = 0;
+
+  var autoTimer = null;
+
+  function getVisibleCount() {
+
+    return window.innerWidth <= 767 ? 1 : 3;
+
+  }
+
+  function getMaxIndex() {
+
+    return Math.max(0, cards.length - getVisibleCount());
+
+  }
+
+  var dotEls = [];
+
+  var pillEl = null;
+
+  var prevV = null;
+
+  // النقاط مترتبة من اليمين للشمال: أول كارد = أقصى نقطة يمين
+
+  function createDots() {
+
+    dotsContainer.innerHTML = '';
+
+    dotEls = [];
+
+    var n = getMaxIndex() + 1;
+
+    dotsContainer.style.width = (n * 16 + 8) + 'px';
+
+    for (var j = 0; j < n - 1; j++) {
+
+      var d = document.createElement('div');
+
+      d.className = 'rev-dot';
+
+      dotsContainer.appendChild(d);
+
+      dotEls.push(d);
+
+    }
+
+    pillEl = document.createElement('div');
+
+    pillEl.className = 'rev-pill';
+
+    dotsContainer.appendChild(pillEl);
+
+    for (var v = 0; v < n; v++) {
+
+      var hit = document.createElement('div');
+
+      hit.className = 'rev-hit';
+
+      hit.style.left = (v * 16) + 'px';
+
+      hit.style.width = (v === n - 1 ? 24 : 16) + 'px';
+
+      hit.setAttribute('data-v', v);
+
+      hit.addEventListener('click', function() {
+
+        currentIndex = (getMaxIndex()) - parseInt(this.getAttribute('data-v'));
+
+        updateSlider();
+
+        resetAutoSlide();
+
+      });
+
+      dotsContainer.appendChild(hit);
+
+    }
+
+    prevV = null;
+
+    updateDots(true);
+
+  }
+
+  function updateDots(instant) {
+
+    if (!pillEl) return;
+
+    var n = getMaxIndex() + 1;
+
+    var v = n - 1 - currentIndex;
+
+    var oldX = (prevV === null ? v : prevV) * 16;
+
+    var newX = v * 16;
+
+    pillEl.style.transition = instant ? 'none' : '';
+
+    pillEl.style.transform = 'translateX(' + newX + 'px)';
+
+    dotEls.forEach(function(d, j) {
+
+      var tx = j < v ? j * 16 : j * 16 + 16;
+
+      var center = j * 16 + 16;
+
+      var f = newX === oldX ? 0 : Math.min(1, Math.max(0, (center - 12 - oldX) / (newX - oldX)));
+
+      d.style.transition = instant ? 'none' : '';
+
+      d.style.transitionDelay = instant ? '0s' : (f * 0.5) + 's';
+
+      d.style.transform = 'translateX(' + tx + 'px)';
+
+    });
+
+    if (instant) {
+
+      void dotsContainer.offsetWidth;
+
+      pillEl.style.transition = '';
+
+      dotEls.forEach(function(d) { d.style.transition = ''; });
+
+    }
+
+    prevV = v;
+
+  }
+
+  function updateSlider() {
+
+    var maxIdx = getMaxIndex();
+
+    if (currentIndex > maxIdx) currentIndex = maxIdx;
+
+    if (currentIndex < 0) currentIndex = 0;
+
+    var cardWidth = cards[0].offsetWidth;
+
+    var gap = 24;
+
+    var moveAmount = currentIndex * (cardWidth + gap);
+
+    track.style.transform = 'translateX(' + moveAmount + 'px)';
+
+    updateDots(false);
+
+  }
+
+  function nextSlide() {
+
+    var maxIdx = getMaxIndex();
+
+    if (currentIndex < maxIdx) {
+
+      currentIndex++;
+
+    } else {
+
+      currentIndex = 0;
+
+    }
+
+    updateSlider();
+
+  }
+
+  function prevSlide() {
+
+    var maxIdx = getMaxIndex();
+
+    if (currentIndex > 0) {
+
+      currentIndex--;
+
+    } else {
+
+      currentIndex = maxIdx;
+
+    }
+
+    updateSlider();
+
+  }
+
+  nextBtn.addEventListener('click', function() {
+
+    nextSlide();
+
+    resetAutoSlide();
+
+  });
+
+  prevBtn.addEventListener('click', function() {
+
+    prevSlide();
+
+    resetAutoSlide();
+
+  });
+
+  function startAutoSlide() {
+
+    clearInterval(autoTimer);
+
+    autoTimer = setInterval(function() {
+
+      nextSlide();
+
+    }, 4500);
+
+  }
+
+  function resetAutoSlide() {
+
+    clearInterval(autoTimer);
+
+    startAutoSlide();
+
+  }
+
+  window.addEventListener('resize', function() {
+
+    createDots();
+
+    updateSlider();
+
+  });
+
+  createDots();
+
+  updateSlider();
+
+  startAutoSlide();
+
+  var root = document.getElementById('rev-root-section');
+
+  root.addEventListener('mouseenter', function() { clearInterval(autoTimer); });
+
+  root.addEventListener('mouseleave', function() { startAutoSlide(); });
+
+})();
+
+</script>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-30a35f1 elementor-section-height-min-height elementor-section-boxed elementor-section-height-default elementor-section-items-middle magic-button-disabled-no" data-id="30a35f1" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-481a446" data-id="481a446" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1eff02e elementor-widget elementor-widget-heading" data-id="1eff02e" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">جاهز تبدأ تتكلم إنجليزي؟</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-47ca04a elementor-widget elementor-widget-heading" data-id="47ca04a" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">اشترك دلوقتي في كورس languena، أو كلّمنا ونساعدك تختار المستوى والعرض المناسب.</h2>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-527735b" data-id="527735b" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-43ea835 elementor-widget__width-auto elementor-align-right elementor-widget-mobile__width-inherit elementor-widget elementor-widget-button" data-id="43ea835" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="student-login.html">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-icon">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M12 15.75V14.25C12 13.4544 11.6839 12.6913 11.1213 12.1287C10.5587 11.5661 9.79565 11.25 9 11.25H4.5C3.70435 11.25 2.94129 11.5661 2.37868 12.1287C1.81607 12.6913 1.5 13.4544 1.5 14.25V15.75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#01274C"></path><path d="M9.75 5.25C9.75 6.90685 8.40685 8.25 6.75 8.25C5.09315 8.25 3.75 6.90685 3.75 5.25C3.75 3.59315 5.09315 2.25 6.75 2.25C8.40685 2.25 9.75 3.59315 9.75 5.25Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#01274C"></path><path d="M14.25 6V10.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#01274C"></path><path d="M16.5 8.25H12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#01274C"></path></svg>			</span>
+									<span class="elementor-button-text">اشترك الآن</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+				<div class="elementor-element elementor-element-5726a3e elementor-widget__width-auto elementor-widget-mobile__width-inherit elementor-widget elementor-widget-button" data-id="5726a3e" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-sm" href="tel:xxxxxx">
+						<span class="elementor-button-content-wrapper">
+						<span class="elementor-button-icon">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M16.5 12.6901V14.9401C16.5009 15.1489 16.4581 15.3557 16.3744 15.5471C16.2907 15.7385 16.168 15.9103 16.0141 16.0515C15.8602 16.1927 15.6784 16.3002 15.4806 16.3671C15.2827 16.434 15.073 16.4589 14.865 16.4401C12.5571 16.1893 10.3403 15.4007 8.39251 14.1376C6.58038 12.9861 5.04401 11.4497 3.89251 9.63757C2.62499 7.68098 1.83619 5.45332 1.59001 3.13507C1.57127 2.92767 1.59592 2.71864 1.66239 2.52129C1.72886 2.32394 1.83569 2.14259 1.97609 1.98879C2.11648 1.83499 2.28736 1.7121 2.47785 1.62796C2.66834 1.54382 2.87427 1.50027 3.08251 1.50007H5.33251C5.69649 1.49649 6.04935 1.62538 6.32533 1.86272C6.60131 2.10006 6.78157 2.42966 6.83251 2.79007C6.92748 3.51012 7.1036 4.21712 7.35751 4.89757C7.45842 5.16602 7.48026 5.45776 7.42044 5.73823C7.36062 6.01871 7.22166 6.27616 7.02001 6.48007L6.06751 7.43257C7.13518 9.31023 8.68985 10.8649 10.5675 11.9326L11.52 10.9801C11.7239 10.7784 11.9814 10.6395 12.2619 10.5796C12.5423 10.5198 12.8341 10.5417 13.1025 10.6426C13.783 10.8965 14.49 11.0726 15.21 11.1676C15.5743 11.219 15.9071 11.4025 16.1449 11.6832C16.3828 11.9639 16.5091 12.3223 16.5 12.6901Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="white"></path></svg>			</span>
+									<span class="elementor-button-text">كلّمنا xxxxx</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+
+  </div>
+
+			<footer data-elementor-type="footer" data-elementor-id="27149" class="elementor elementor-27149 elementor-location-footer" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-f76c92c elementor-section-boxed elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="f76c92c" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-f76c92a" data-id="f76c92a" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<section class="elementor-section elementor-inner-section elementor-element elementor-element-f76c923 elementor-section-content-middle elementor-section-full_width elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="f76c923" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-70 elementor-inner-column elementor-element elementor-element-f76c918" data-id="f76c918" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f76c900 elementor-widget elementor-widget-image" data-id="f76c900" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+																<a href="../index.html">
+							</a>
+															</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c901 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-heading" data-id="f76c901" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<p class="elementor-heading-title elementor-size-default">أكاديمية languena لتعليم اللغة الإنجليزية من 2026،<br>في فروعنا وأونلاين.</p>				</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c902 elementor-hidden-desktop elementor-widget elementor-widget-heading" data-id="f76c902" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<p class="elementor-heading-title elementor-size-default">أكاديمية languena لتعليم اللغة الإنجليزية من 2026، في فروعنا وأونلاين.</p>				</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c90c elementor-icon-list--layout-inline elementor-align-start elementor-hidden-tablet elementor-hidden-mobile fl1-fmenu elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f76c90c" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items elementor-inline-items">
+							<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="../index.html">
+
+											<span class="elementor-icon-list-text">الرئيسية</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="courses.html">
+
+											<span class="elementor-icon-list-text">خدماتنا</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="courses.html">
+
+											<span class="elementor-icon-list-text">عروض الأونلاين</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item elementor-inline-item">
+											<a href="teacher-login.html">
+
+											<span class="elementor-icon-list-text">المعلمون</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c912 elementor-widget__width-initial elementor-hidden-desktop fl1-fmenu elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f76c912" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="../index.html">
+
+											<span class="elementor-icon-list-text">الرئيسية</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="courses.html">
+
+											<span class="elementor-icon-list-text">خدماتنا</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="courses.html">
+
+											<span class="elementor-icon-list-text">عروض الأونلاين</span>
+											</a>
+									</li>
+								</ul>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c917 elementor-widget__width-initial elementor-hidden-desktop fl1-fmenu elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f76c917" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="teacher-login.html">
+
+											<span class="elementor-icon-list-text">المعلمون</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-30 elementor-inner-column elementor-element elementor-element-f76c922" data-id="f76c922" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f76c919 elementor-widget elementor-widget-heading" data-id="f76c919" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default">تواصل معانا</div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c91a elementor-widget__width-auto elementor-widget elementor-widget-text-editor" data-id="f76c91a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p style="margin:0 0 2px;font-size:14px;font-weight:500;line-height:1.5;color:rgba(255,255,255,0.85)">الخط الساخن</p><p style="margin:0;font-size:13px;font-weight:400;line-height:1.45;color:rgba(255,255,255,0.6)">من أي مكان في مصر</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c91b elementor-widget__width-auto elementor-widget elementor-widget-heading" data-id="f76c91b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default"><a href="tel:xxxxxx">xxxxx</a></div>				</div>
+				</div>
+				<div class="elementor-element elementor-element-f76c921 e-grid-align-left e-grid-align-tablet-right e-grid-align-mobile-right elementor-shape-rounded elementor-grid-0 elementor-widget elementor-widget-social-icons" data-id="f76c921" data-element_type="widget" data-e-type="widget" data-widget_type="social-icons.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-social-icons-wrapper elementor-grid" role="list">
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-f76c91c" target="_blank" href="#">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g id="icon / x"><path id="Vector" d="M13.35 2.25H15.675L10.575 8.025L16.5 15.75H11.85L8.175 10.95L3.975 15.75H1.65L7.05 9.525L1.5 2.25H6.3L9.6 6.6L13.35 2.25ZM12.525 14.4H13.8L5.55 3.525H4.2L12.525 14.4Z" fill="white"></path></g></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-f76c91d"  href="#">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g id="icon / tiktok"><path id="Vector" d="M12.45 1.5H9.975V11.475C9.975 11.9052 9.84744 12.3257 9.60845 12.6834C9.36945 13.041 9.02977 13.3198 8.63234 13.4844C8.23491 13.6491 7.79759 13.6921 7.37568 13.6082C6.95377 13.5243 6.56622 13.3171 6.26204 13.013C5.95786 12.7088 5.75071 12.3212 5.66679 11.8993C5.58287 11.4774 5.62594 11.0401 5.79056 10.6427C5.95518 10.2452 6.23396 9.90555 6.59163 9.66655C6.94931 9.42756 7.36983 9.3 7.8 9.3C8.025 9.3 8.25 9.3 8.475 9.375V6.825C7.52001 6.67147 6.5409 6.81473 5.66992 7.23543C4.79895 7.65613 4.07807 8.334 3.60465 9.17749C3.13124 10.021 2.92809 10.9894 3.02266 11.9521C3.11723 12.9147 3.50495 13.8251 4.13345 14.5603C4.76196 15.2955 5.60097 15.8202 6.53716 16.0633C7.47335 16.3065 8.46162 16.2565 9.36848 15.9201C10.2753 15.5836 11.0571 14.977 11.6082 14.1821C12.1593 13.3872 12.4531 12.4423 12.45 11.475V6.45C13.4145 7.13377 14.5677 7.50071 15.75 7.5V5.025C15.297 5.02605 14.8487 4.93385 14.4329 4.75412C14.0171 4.57439 13.6428 4.31098 13.3332 3.98031C13.0237 3.64964 12.7855 3.25877 12.6336 2.83206C12.4816 2.40534 12.4191 1.95191 12.45 1.5Z" fill="white"></path></g></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-f76c91e" target="_blank" href="#">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g id="icon / youtube"><path id="Vector" d="M16.2 5.4C16.1096 5.07812 15.9379 4.7849 15.7015 4.54848C15.4651 4.31207 15.1719 4.14042 14.85 4.05C13.65 3.75 9 3.75 9 3.75C9 3.75 4.35 3.75 3.15 4.05C2.82812 4.14042 2.5349 4.31207 2.29848 4.54848C2.06207 4.7849 1.89042 5.07812 1.8 5.4C1.59295 6.58867 1.49255 7.79346 1.5 9C1.49255 10.2065 1.59295 11.4113 1.8 12.6C1.89042 12.9219 2.06207 13.2151 2.29848 13.4515C2.5349 13.6879 2.82812 13.8596 3.15 13.95C4.35 14.25 9 14.25 9 14.25C9 14.25 13.65 14.25 14.85 13.95C15.1719 13.8596 15.4651 13.6879 15.7015 13.4515C15.9379 13.2151 16.1096 12.9219 16.2 12.6C16.4071 11.4113 16.5075 10.2065 16.5 9C16.5075 7.79346 16.4071 6.58867 16.2 5.4ZM7.5 11.25V6.75L11.4 9L7.5 11.25Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"></path></g></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-f76c91f"  href="#">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g id="icon / instagram"><path id="Vector" d="M5.625 1.5H12.375C13.469 1.5 14.5182 1.9346 15.2918 2.70818C16.0654 3.48177 16.5 4.53098 16.5 5.625V12.375C16.5 13.469 16.0654 14.5182 15.2918 15.2918C14.5182 16.0654 13.469 16.5 12.375 16.5H5.625C4.53098 16.5 3.48177 16.0654 2.70818 15.2918C1.9346 14.5182 1.5 13.469 1.5 12.375V5.625C1.5 4.53098 1.9346 3.48177 2.70818 2.70818C3.48177 1.9346 4.53098 1.5 5.625 1.5ZM5.625 3C4.92881 3 4.26113 3.27656 3.76884 3.76884C3.27656 4.26113 3 4.92881 3 5.625V12.375C3 13.0712 3.27656 13.7389 3.76884 14.2312C4.26113 14.7234 4.92881 15 5.625 15H12.375C13.0712 15 13.7389 14.7234 14.2312 14.2312C14.7234 13.7389 15 13.0712 15 12.375V5.625C15 4.92881 14.7234 4.26113 14.2312 3.76884C13.7389 3.27656 13.0712 3 12.375 3H5.625ZM9 5.625C9.89511 5.625 10.7535 5.98058 11.3865 6.61351C12.0194 7.24645 12.375 8.10489 12.375 9C12.375 9.89511 12.0194 10.7535 11.3865 11.3865C10.7535 12.0194 9.89511 12.375 9 12.375C8.10489 12.375 7.24645 12.0194 6.61351 11.3865C5.98058 10.7535 5.625 9.89511 5.625 9C5.625 8.10489 5.98058 7.24645 6.61351 6.61351C7.24645 5.98058 8.10489 5.625 9 5.625ZM9 7.125C8.50272 7.125 8.02581 7.32254 7.67417 7.67417C7.32254 8.02581 7.125 8.50272 7.125 9C7.125 9.49728 7.32254 9.97419 7.67417 10.3258C8.02581 10.6775 8.50272 10.875 9 10.875C9.49728 10.875 9.97419 10.6775 10.3258 10.3258C10.6775 9.97419 10.875 9.49728 10.875 9C10.875 8.50272 10.6775 8.02581 10.3258 7.67417C9.97419 7.32254 9.49728 7.125 9 7.125ZM12.975 4.125C13.2137 4.125 13.4426 4.21982 13.6114 4.3886C13.7802 4.55739 13.875 4.7863 13.875 5.025C13.875 5.26369 13.7802 5.49261 13.6114 5.6614C13.4426 5.83018 13.2137 5.925 12.975 5.925C12.7363 5.925 12.5074 5.83018 12.3386 5.6614C12.1698 5.49261 12.075 5.26369 12.075 5.025C12.075 4.7863 12.1698 4.55739 12.3386 4.3886C12.5074 4.21982 12.7363 4.125 12.975 4.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"></path></g></svg>					</a>
+				</span>
+							<span class="elementor-grid-item" role="listitem">
+					<a class="elementor-icon elementor-social-icon elementor-social-icon- elementor-repeater-item-f76c920"  href="#">
+						<span class="elementor-screen-only"></span>
+						<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none"><g id="icon / facebook"><path id="Vector" d="M10.125 16.5V10.5H12.15L12.45 8.1H10.125V6.6C10.125 5.925 10.35 5.4 11.325 5.4H12.6V3.3C12.375 3.3 11.625 3.225 10.8 3.225C9 3.225 7.8 4.35 7.8 6.3V8.1H5.7V10.5H7.8V16.5H10.125Z" fill="white"></path></g></svg>					</a>
+				</span>
+					</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<div class="elementor-element elementor-element-f76c92b elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="f76c92b" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<section class="elementor-section elementor-inner-section elementor-element elementor-element-f76c929 elementor-section-content-middle elementor-section-full_width elementor-section-height-default elementor-section-height-default magic-button-disabled-no" data-id="f76c929" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-no">
+					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-f76c925" data-id="f76c925" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f76c924 elementor-widget elementor-widget-heading" data-id="f76c924" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default"> 2026 languena · جميع الحقوق محفوظة ©</div>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-f76c928" data-id="f76c928" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-f76c926 elementor-widget__width-auto elementor-widget elementor-widget-heading" data-id="f76c926" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<div class="elementor-heading-title elementor-size-default">الشروط والأحكام</div>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer>
+
+
+  <!-- Subscription & Payment Modal -->
+  <div id="paymentModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="card-title" id="paymentModalTitle" data-i18n="modalTitle">الاشتراك في الكورس</h2>
+        <button type="button" id="btnCloseModal" class="btn btn-ghost btn-sm" aria-label="إغلاق">✕</button>
+      </div>
+
+      <!-- State 1: Login Required Prompt -->
+      <div id="modalLoginPrompt" class="modal-state-box" style="display: none;">
+        <div class="modal-state-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+        </div>
+        <h3 style="margin-bottom: 8px;" data-i18n="loginRequiredTitle">تسجيل الدخول مطلوب</h3>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;" data-i18n="loginRequiredDesc">
+          يرجى تسجيل الدخول بحساب الطالب أولاً لإتمام الاشتراك ورفع إيصال التحويل.
+        </p>
+        <a href="student-login.html" class="btn btn-primary" data-i18n="goToLoginBtn">الذهاب لتسجيل دخول الطلاب</a>
+      </div>
+
+      <!-- State 2: Payment Form -->
+      <form id="paymentForm" novalidate style="display: none;">
+        <div class="payment-summary-box">
+          <div>
+            <div id="modalCourseTitle" style="font-weight: 700; font-size: 0.98rem;"></div>
+            <div id="modalDiscountLine" style="font-size: 0.8rem; color: var(--success); display: none;"></div>
+          </div>
+          <div style="text-align: end;">
+            <div id="modalOriginalPrice" style="font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; display: none;"></div>
+            <div id="modalFinalPrice" style="font-weight: 700; font-size: 1.15rem; color: var(--primary);"></div>
+          </div>
+        </div>
+
+        <label class="form-label" style="display: block; margin-bottom: 8px;" data-i18n="chooseMethodLabel">
+          اختر وسيلة التحويل وانسخ الحساب:
+        </label>
+        <div class="payment-methods-grid">
+          <div class="payment-method-card selected" data-method="vodafone_cash" id="methodCardVodafone">
+            <div class="payment-method-head">
+              <span data-i18n="vodafoneLabel">فودافون كاش</span>
+              <input type="radio" name="paymentMethod" value="vodafone_cash" checked>
+            </div>
+            <div class="payment-account-row">
+              <span id="vodafoneNumberText">01098765432</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCopyVodafone" data-i18n="copyBtn">نسخ</button>
+            </div>
+          </div>
+
+          <div class="payment-method-card" data-method="instapay" id="methodCardInstapay">
+            <div class="payment-method-head">
+              <span data-i18n="instapayLabel">إنستا باي</span>
+              <input type="radio" name="paymentMethod" value="instapay">
+            </div>
+            <div class="payment-account-row">
+              <span id="instapayHandleText">languena@instapay</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnCopyInstapay" data-i18n="copyBtn">نسخ</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="couponInput" class="form-label" data-i18n="couponLabel">كوبون الخصم (اختياري)</label>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" class="form-input" data-i18n-placeholder="couponPlaceholder" placeholder="مثال: LANGUENA20">
+            <button type="button" id="btnApplyCoupon" class="btn btn-outline btn-sm" data-i18n="applyCouponBtn">تطبيق</button>
+          </div>
+          <div id="couponFeedback" class="coupon-feedback"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="senderAccountInput" class="form-label" data-i18n="senderLabel">الرقم أو الحساب المحوّل منه *</label>
+          <input type="text" id="senderAccountInput" class="form-input" required data-i18n-placeholder="senderPlaceholder" placeholder="010xxxxxxxx أو user@instapay">
+        </div>
+
+        <div class="form-group">
+          <label for="receiptFileInput" class="form-label" data-i18n="receiptLabel">صورة إيصال التحويل *</label>
+          <input type="file" id="receiptFileInput" class="form-input" accept="image/*" required>
+          <div id="receiptPreviewWrap" class="receipt-preview-wrap">
+            <img id="receiptPreviewImg" class="receipt-preview-img" src="" alt="معاينة الإيصال" loading="lazy">
+            <div>
+              <div id="receiptFileName" style="font-size: 0.85rem; font-weight: 600;"></div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);" data-i18n="receiptReady">تم إرفاق صورة الإيصال بنجاح</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnCancelPayment" class="btn btn-ghost" data-i18n="cancelBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary" data-i18n="submitPaymentBtn">تأكيد وإرسال الإيصال</button>
+        </div>
+      </form>
+
+      <!-- State 3: Confirmation State -->
+      <div id="modalConfirmation" class="modal-state-box" style="display: none;">
+        <div class="modal-state-icon success">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h3 style="margin-bottom: 8px;" data-i18n="confirmTitle">تم استلام طلب الاشتراك</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;" data-i18n="confirmMessage">
+          جاري التحقق من الدفع، قد يستغرق ذلك من 5 دقائق إلى 12 ساعة
+        </p>
+        <button type="button" id="btnDoneModal" class="btn btn-primary" data-i18n="doneBtn">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/courses.js"></script>
+  <script id="ra-make-section-clickable-js" src="../assets/js/ra-clickable-67db8cc6.js"></script>
+  <script id="elementor-webpack-runtime-js" src="../assets/js/webpack.runtime.min-cbe44e7c.js"></script>
+  <script id="elementor-frontend-modules-js" src="../assets/js/frontend-modules.min-2fa13ca6.js"></script>
+  <script id="jquery-ui-core-js" src="../assets/js/core.min-15b4d598.js"></script>
+  <script id="elementor-frontend-js-before">
+  var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u0641\u064a\u0633\u0628\u0648\u0643","shareOnTwitter":"\u0634\u0627\u0631\u0643 \u0639\u0644\u0649 \u062a\u0648\u064a\u062a\u0631","pinIt":"\u062b\u0628\u062a\u0647\u0627 ","download":"\u062a\u062d\u0645\u064a\u0644","downloadImage":"\u062a\u0646\u0632\u064a\u0644 \u0627\u0644\u0635\u0648\u0631\u0629","fullscreen":"\u0639\u0631\u0636 \u0634\u0627\u0634\u0629 \u0643\u0627\u0645\u0644\u0629","zoom":"\u062a\u0643\u0628\u064a\u0631","share":"\u0645\u0634\u0627\u0631\u0643\u0629","playVideo":"\u062a\u0634\u063a\u064a\u0644 \u0627\u0644\u0641\u064a\u062f\u064a\u0648","previous":"\u0627\u0644\u0633\u0627\u0628\u0642","next":"\u0627\u0644\u062a\u0627\u0644\u064a","close":"\u0625\u063a\u0644\u0627\u0642","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":true,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"\u062d\u0627\u0633\u0648\u0628 \u0645\u062d\u0645\u0648\u0644","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"\u0627\u0644\u0634\u0627\u0634\u0629 \u0627\u0644\u0639\u0631\u064a\u0636\u0629","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.0.9","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"theme_builder_v2":true,"landing-pages":true,"global_classes_should_enforce_capabilities":true,"e_variables":true,"e_opt_in_v4_page":true,"e_components":true,"e_interactions":true,"e_widget_creation":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_variables":true,"e_pro_interactions":true},"urls":{"assets":"../assets/","ajaxurl":"#","uploadUrl":"../assets/"},"nonces":{"floatingButtonsClickTracking":"69de95d915","atomicFormsSendForm":"f5b806e43e"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description","woocommerce_notices_elements":[]},"post":{"id":26728,"title":"Courses","excerpt":"","featuredImage":false}};
+  </script>
+  <script id="elementor-frontend-js" src="../assets/js/frontend.min-64fac9d1.js"></script>
+  <script id="smartmenus-js" src="../assets/js/jquery.smartmenus.min-5f00f051.js"></script>
+  <script id="elementor-pro-webpack-runtime-js" src="../assets/js/webpack-pro.runtime.min-d07fc5cf.js"></script>
+  <script id="elementor-pro-frontend-js-before">
+  var ElementorProFrontendConfig = {"ajaxurl":"#","nonce":"4a4a89741f","urls":{"assets":"../assets/","rest":"#"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":false},"shareButtonsNetworks":{},"woocommerce":{},"facebook_sdk":{"lang":"ar","app_id":""},"lottie":{"defaultAnimationUrl":""}};
+  </script>
+  <script id="pro-elements-handlers-js" src="../assets/js/elements-handlers.min-6acf79e3.js"></script>
+</body>
+</html>

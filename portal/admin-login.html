@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Languena — الإدارة</title>
+  <link rel="icon" type="image/png" href="../assets/images/cropped-logo-1-1-32x32-3c1f02f5.png">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .admin-auth-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      padding: 34px 30px;
+    }
+
+    .admin-card-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .admin-card-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-card-top .auth-title {
+      margin-bottom: 0;
+      font-size: 1.4rem;
+    }
+
+    .forgot-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .admin-auth-card {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <header class="portal-navbar">
+    <a href="../index.html" class="portal-navbar-brand">
+      <img src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png" alt="Languena Logo">
+      <span data-i18n="brandTitle">Languena — الإدارة</span>
+    </a>
+
+    <nav class="portal-navbar-actions" aria-label="أدوات الصفحة">
+      <button type="button" id="btnToggleTheme" class="utility-icon-btn" aria-label="تبديل المظهر">
+        <span data-i18n="themeToggle">المظهر</span>
+      </button>
+
+      <button type="button" id="btnCycleFont" class="utility-icon-btn" aria-label="تغيير حجم الخط">
+        <span data-i18n="fontToggle">الخط</span>
+      </button>
+
+      <button type="button" id="btnToggleLang" class="utility-icon-btn" aria-label="تبديل اللغة">
+        <span id="langLabel">EN</span>
+      </button>
+
+      <a href="../index.html" class="btn btn-outline btn-sm" data-i18n="backHome">الرئيسية</a>
+    </nav>
+  </header>
+
+  <!-- Centered Admin & Supervisor Auth Card -->
+  <main class="auth-page">
+    <section class="admin-auth-card" aria-label="تسجيل دخول الإدارة">
+      <div class="admin-card-top">
+        <img
+          src="../assets/images/cropped-logo-1-1-192x192-5ab104f9.png"
+          alt="Languena Logo"
+          class="admin-card-logo">
+        <span class="badge badge-primary" data-i18n="adminBadge">الإدارة</span>
+        <h1 class="auth-title" id="authHeading" data-i18n="loginHeading">تسجيل الدخول</h1>
+      </div>
+
+      <!-- Inline Alert Box -->
+      <div id="authAlert" class="auth-alert" role="alert" aria-live="polite"></div>
+
+      <!-- View 1: Login Form -->
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" class="form-label" data-i18n="emailLabel">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="loginEmail"
+            class="form-input"
+            required
+            autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label" data-i18n="passwordLabel">كلمة المرور</label>
+          <div class="input-password-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-input"
+              required
+              autocomplete="current-password">
+            <button
+              type="button"
+              class="password-toggle-btn"
+              data-toggle-password="loginPassword"
+              aria-label="إظهار أو إخفاء كلمة المرور">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-actions-inline">
+          <button type="button" id="btnGoForgot" class="link-btn" data-i18n="forgotLink">
+            نسيت كلمة المرور؟
+          </button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="loginBtn">
+          دخول
+        </button>
+      </form>
+
+      <!-- View 2: Forgot Password -->
+      <div id="forgotView" class="is-hidden">
+        <form id="forgotForm" novalidate>
+          <div class="form-group">
+            <label for="forgotEmail" class="form-label" data-i18n="emailLabel">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="forgotEmail"
+              class="form-input"
+              required
+              autocomplete="email">
+          </div>
+
+          <div class="forgot-actions">
+            <button type="submit" class="btn btn-primary btn-block btn-lg" data-i18n="forgotSubmitBtn">
+              إرسال
+            </button>
+            <button type="button" id="btnBackToLogin" class="btn btn-ghost btn-block" data-i18n="backBtn">
+              رجوع
+            </button>
+          </div>
+        </form>
+
+        <div id="forgotSuccessBox" class="forgot-success-box is-hidden">
+          <div class="forgot-success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <p data-i18n="forgotSuccessMsg">تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني.</p>
+          <button type="button" id="btnForgotDoneBack" class="btn btn-outline btn-sm" data-i18n="backBtn">
+            رجوع
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin-auth.js"></script>
+</body>
+</html>

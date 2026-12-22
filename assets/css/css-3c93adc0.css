@@ -1,0 +1,108 @@
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 100;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3mo5pIfd-f74313e6.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 200;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUXms5pIfd-2945a5cc.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 300;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUgGs5pIfd-c1cfe065.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 400;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU3ms5pIfd-659c98bc.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 500;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGU7Gs5pIfd-699ca41a.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 600;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUAGw5pIfd-f6148c8f.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 700;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUOWw5pIfd-dd936f87.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 800;
+  src: url(https://fonts.gstatic.com/s/worksans/v24/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUXmw5pIfd.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: italic;
+  font-weight: 900;
+  src: url("../fonts/QGY9z_wNahGAdqQ43Rh_ebrnlwyYfEPxPoGUd2w5pIfd-0e4fa049.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 100;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K0nWBi8Jow-f4ecad54.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 200;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K8nXBi8Jow-34b30f23.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 300;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32KxfXBi8Jow-dd91d56b.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K0nXBi8Jow-8d38cfd5.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 500;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K3vXBi8Jow-76d52768.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 600;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K5fQBi8Jow-8b5e450e.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K67QBi8Jow-3fdb2110.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 800;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K8nQBi8Jow-fa9cbf11.ttf") format('truetype');
+}
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 900;
+  src: url("../fonts/QGY_z_wNahGAdqQ43RhVcIgYT2Xz5u32K-DQBi8Jow-dac5c43b.ttf") format('truetype');
+}

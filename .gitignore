@@ -1,0 +1,23 @@
+# Documentation & internal agent files
+AGENTS.md
+README.md
+portal/PROJECT_STATE.md
+*.md
+
+# Agent & IDE directories
+.agent/
+.antigravity/
+.gemini/
+.vscode/
+.idea/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.ps1
+
+# Audit/test & dependencies
+_audit_test.js
+node_modules/
