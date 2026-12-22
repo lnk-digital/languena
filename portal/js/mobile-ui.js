@@ -33,6 +33,36 @@
     }
   }
 
+  function createUtilityMirrorRow() {
+    var specs = [
+      { id: 'btnToggleTheme', fallback: 'المظهر' },
+      { id: 'btnCycleFont', fallback: 'الخط' },
+      { id: 'btnToggleLang', fallback: 'EN' }
+    ];
+    var row = document.createElement('div');
+    row.className = 'lgn-drawer-utilities';
+    var hasAny = false;
+
+    specs.forEach(function (spec) {
+      var target = document.getElementById(spec.id);
+      if (!target) return;
+      hasAny = true;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lgn-drawer-util-btn';
+      btn.textContent = (target.textContent || spec.fallback).trim();
+      btn.addEventListener('click', function () {
+        target.click();
+        setTimeout(function () {
+          btn.textContent = (target.textContent || spec.fallback).trim();
+        }, 30);
+      });
+      row.appendChild(btn);
+    });
+
+    return hasAny ? row : null;
+  }
+
   function buildPublicDrawer() {
     if (document.getElementById('lgn-mobile-drawer')) {
       return {
@@ -67,18 +97,20 @@
         '<button type="button" class="lgn-drawer-close" id="lgnDrawerCloseBtn" aria-label="إغلاق القائمة">×</button>' +
       '</div>' +
       '<nav class="lgn-drawer-nav" aria-label="روابط التنقل">' +
-        '<a href="../index.html" class="lgn-drawer-link">🏠 الرئيسية</a>' +
-        '<a href="courses.html" class="' + linkClass('courses.html') + '">📚 الكورسات والعروض</a>' +
-        '<a href="placement-test.html" class="' + linkClass('placement-test.html') + '">🎯 اختبار تحديد المستوى</a>' +
-        '<div class="lgn-drawer-section-label">بوابات الدخول</div>' +
-        '<a href="student-login.html" class="' + linkClass('student-login.html') + '">🎓 بوابة الطالب</a>' +
-        '<a href="teacher-login.html" class="' + linkClass('teacher-login.html') + '">👩‍🏫 بوابة المعلمين</a>' +
-        '<a href="admin-login.html" class="' + linkClass('admin-login.html') + '">🛡️ بوابة الإدارة والمشرفين</a>' +
+        '<a href="../index.html" class="lgn-drawer-link">الرئيسية</a>' +
+        '<a href="courses.html" class="' + linkClass('courses.html') + '">الكورسات والعروض</a>' +
+        '<a href="placement-test.html" class="' + linkClass('placement-test.html') + '">اختبار تحديد المستوى</a>' +
       '</nav>' +
       '<div class="lgn-drawer-footer">' +
         '<a href="placement-test.html" class="lgn-drawer-cta">ابدأ اختبار تحديد المستوى</a>' +
-        '<a href="student-login.html" class="lgn-drawer-cta-outline">تسجيل الدخول</a>' +
+        '<a href="courses.html" class="lgn-drawer-cta-outline">تصفح الكورسات والعروض</a>' +
       '</div>';
+
+    var utilRow = createUtilityMirrorRow();
+    if (utilRow) {
+      var footerEl = drawer.querySelector('.lgn-drawer-footer');
+      drawer.insertBefore(utilRow, footerEl);
+    }
 
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
@@ -117,6 +149,36 @@
         '<span class="lgn-sidebar-drawer-title">القائمة</span>' +
         '<button type="button" class="lgn-sidebar-close-btn" id="lgnSidebarCloseBtn" aria-label="إغلاق القائمة">×</button>';
       sidebar.insertBefore(header, sidebar.firstChild);
+    }
+
+    if (!sidebar.querySelector('.lgn-mobile-only-controls')) {
+      var mobileControls = document.createElement('div');
+      mobileControls.className = 'lgn-mobile-only-controls';
+
+      var utilRow = createUtilityMirrorRow();
+      if (utilRow) {
+        mobileControls.appendChild(utilRow);
+      }
+
+      var homeLink = document.createElement('a');
+      homeLink.href = '../index.html';
+      homeLink.className = 'lgn-drawer-cta-outline';
+      homeLink.textContent = 'الرئيسية';
+      mobileControls.appendChild(homeLink);
+
+      var logoutTarget = document.getElementById('btnLogout');
+      if (logoutTarget) {
+        var logoutBtn = document.createElement('button');
+        logoutBtn.type = 'button';
+        logoutBtn.className = 'lgn-drawer-cta';
+        logoutBtn.textContent = (logoutTarget.textContent || 'تسجيل الخروج').trim();
+        logoutBtn.addEventListener('click', function () {
+          logoutTarget.click();
+        });
+        mobileControls.appendChild(logoutBtn);
+      }
+
+      sidebar.appendChild(mobileControls);
     }
 
     var btn = document.getElementById('lgnSidebarToggleBtn');

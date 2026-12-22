@@ -486,9 +486,50 @@ textarea.form-input {
 .lgn-portal-menu-btn,
 .lgn-sidebar-drawer-header,
 .lgn-sidebar-backdrop,
+.lgn-mobile-only-controls,
 #lgn-mobile-backdrop,
 #lgn-mobile-drawer {
   display: none;
+}
+
+#lgn-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(22, 16, 38, 0.62);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#lgn-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 340px);
+  max-width: 100%;
+  z-index: 99999;
+  background: var(--bg-card);
+  color: var(--text-main);
+  direction: rtl;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(105%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lgn-drawer-brand img {
+  width: 34px;
+  height: 34px;
+  max-width: 36px;
+  max-height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.16);
 }
 
 @media (max-width: 991px) {
@@ -622,43 +663,9 @@ textarea.form-input {
   }
 }
 
-@media (max-width: 768px) {
-  .lgn-portal-menu-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background-color: var(--bg-soft);
-    color: var(--text-main);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .lgn-public-navbar .portal-navbar-actions > a {
-    display: none !important;
-  }
-
-  .lgn-public-navbar .utility-icon-btn {
-    padding: 6px 9px;
-    font-size: 0.78rem;
-    min-height: 38px;
-  }
-
+@media (max-width: 1024px) {
   #lgn-mobile-backdrop {
     display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 99990;
-    background: rgba(22, 16, 38, 0.62);
-    backdrop-filter: blur(4px);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.25s ease, visibility 0.25s ease;
   }
 
   #lgn-mobile-backdrop.is-open {
@@ -670,21 +677,6 @@ textarea.form-input {
   #lgn-mobile-drawer {
     display: flex;
     flex-direction: column;
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(86vw, 340px);
-    max-width: 100%;
-    z-index: 99999;
-    background: var(--bg-card);
-    color: var(--text-main);
-    direction: rtl;
-    box-shadow: var(--shadow-lg);
-    transform: translateX(105%);
-    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
 
   #lgn-mobile-drawer.is-open {
@@ -710,14 +702,6 @@ textarea.form-input {
     font-size: 1.05rem;
     color: #FFFFFF;
     text-decoration: none;
-  }
-
-  .lgn-drawer-brand img {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    object-fit: contain;
-    background: rgba(255, 255, 255, 0.16);
   }
 
   .lgn-drawer-close {
@@ -776,6 +760,30 @@ textarea.form-input {
     color: var(--accent);
   }
 
+  .lgn-drawer-utilities {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .lgn-drawer-util-btn {
+    min-height: 42px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text-main);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
   .lgn-drawer-footer {
     padding: 14px 16px 22px;
     border-top: 1px solid var(--border);
@@ -811,6 +819,60 @@ textarea.form-input {
     font-size: 0.9rem;
     text-decoration: none;
     background: var(--bg-card);
+  }
+}
+
+@media (max-width: 768px) {
+  .portal-navbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .portal-navbar-brand img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .portal-navbar-brand span {
+    font-size: 0.88rem;
+  }
+
+  .lgn-portal-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Move secondary navbar buttons into the mobile drawer on < 768px */
+  .portal-navbar-actions > .utility-icon-btn,
+  .portal-navbar-actions > a,
+  .portal-navbar-actions > #btnLogout,
+  .lgn-public-navbar .portal-navbar-actions {
+    display: none !important;
+  }
+
+  .lgn-mobile-only-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .lgn-mobile-only-controls .lgn-drawer-utilities {
+    padding: 0;
+    border-top: none;
   }
 }
 
